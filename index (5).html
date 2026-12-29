@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MedBrief by Roushan - Evidence-Based Preventive Health Portal curated by Roushan Ahmed, MBBS 3rd Year Student.">
+    <title>MedBrief by Roushan | Evidence-Based Preventive Health Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           1. HIGH-CONTRAST EDITORIAL THEME & RESET
+           ========================================= */
+        :root {
+            /* Stronger visual separation between background, sidebars, and cards */
+            --bg-page: #edf2f0;
+            --bg-white: #ffffff;
+            --bg-sidebar: #f6f8f7;
+            --bg-soft: #e2ece8;
+            --bg-hero: #0d3b32;
+            --bg-hero-grad: linear-gradient(135deg, #0b332b 0%, #145347 100%);
+            --bg-bar: #0f4439;
+            --bg-safe: #e6f4e4;
+            --bg-avoid: #fceae7;
+            --bg-alert: #fef3c7;
+            --alert-border: #d97706;
+            --alert-text: #78350f;
+
+            /* Brand & Accent Colors */
+            --brand-dark: #0f4c3f;
+            --brand-dark-hover: #0a352c;
+            --brand-accent: #0f766e;
+            --brand-highlight: #d97706;
+            --brand-mint: #22c55e;
+
+            /* High-contrast Typography */
+            --text-dark: #0d1b17;
+            --text-body: #2c3b36;
+            --text-muted: #52635d;
+
+            /* Crisp Borders & Elevation */
+            --border-color: #c2d0ca;
+            --border-strong: #9ab0a7;
+            --divider: #d4dfda;
+            --radius: 10px;
+            --radius-sm: 6px;
+            --radius-pill: 999px;
+            --shadow-card: 0 2px 6px rgba(13, 27, 23, 0.06);
+            --shadow-hover: 0 8px 18px rgba(15, 76, 63, 0.14);
+
+            /* Category Accent Colors */
+            --cat-inf: #0369a1;
+            --cat-inf-bg: #e0f2fe;
+            --cat-met: #b45309;
+            --cat-met-bg: #fef3c7;
+            --cat-res: #0f766e;
+            --cat-res-bg: #ccfbf1;
+            --cat-pub: #4338ca;
+            --cat-pub-bg: #e0e7ff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 14.5px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .brand-title {
+            font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        .hidden { display: none !important; }
+
+        /* =========================================
+           2. TOP HEADER & HIGH-CONTRAST STATUS BAR
+           ========================================= */
+        .site-header {
+            background-color: var(--bg-white);
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 1px 4px rgba(13, 27, 23, 0.05);
+        }
+        .header-inner {
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--bg-hero-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(15, 76, 63, 0.25);
+        }
+        .brand-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--brand-dark);
+            font-weight: 600;
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 480px;
+            position: relative;
+        }
+        .header-search svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .header-search input {
+            width: 100%;
+            padding: 9px 14px 9px 38px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background-color: #f8faf9;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+        }
+        .header-search input:focus {
+            border-color: var(--brand-dark);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(15, 76, 63, 0.12);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+        .header-link {
+            background: none;
+            border: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-body);
+            padding: 4px 2px;
+        }
+        .header-link:hover, .header-link.active {
+            color: var(--brand-dark);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .header-cta {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+            border: 1.5px solid var(--brand-dark);
+            border-radius: var(--radius-sm);
+            padding: 8px 15px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+        .header-cta:hover {
+            background-color: var(--brand-dark-hover);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 6px 11px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+        }
+
+        .status-bar {
+            background-color: var(--bg-bar);
+            border-bottom: 1px solid #092c25;
+            padding: 7px 20px;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #e6f4f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--brand-mint);
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+            display: inline-block;
+        }
+
+        /* =========================================
+           3. FULL-WIDTH 3-COLUMN PORTAL SHELL
+           ========================================= */
+        .portal-shell {
+            max-width: 1460px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 248px minmax(0, 1fr) 290px;
+            flex: 1;
+            align-items: start;
+        }
+
+        /* LEFT SIDEBAR: distinct tinted column */
+        .left-sidebar {
+            background-color: var(--bg-sidebar);
+            border-right: 1.5px solid var(--border-color);
+            padding: 20px 14px;
+            position: sticky;
+            top: 98px;
+            min-height: calc(100vh - 98px);
+            max-height: calc(100vh - 98px);
+            overflow-y: auto;
+        }
+        .nav-group-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding: 0 10px 4px;
+            margin: 18px 0 6px;
+            border-bottom: 1px solid var(--divider);
+        }
+        .nav-group-label:first-child {
+            margin-top: 0;
+        }
+        .side-nav-btn {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            border-left: 3.5px solid transparent;
+            padding: 8px 10px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-body);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.12s, color 0.12s;
+            margin-bottom: 2px;
+        }
+        .side-nav-btn-inner {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .side-nav-btn:hover {
+            background-color: #e4eeea;
+            color: var(--text-dark);
+        }
+        .side-nav-btn.active {
+            background-color: #d6e7e1;
+            border-left-color: var(--brand-dark);
+            color: var(--brand-dark);
+            font-weight: 700;
+        }
+        .nav-count {
+            font-size: 0.71rem;
+            color: var(--brand-dark);
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            padding: 1px 7px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+        }
+
+        /* CENTER CONTENT */
+        .center-main {
+            padding: 24px 26px 44px;
+            min-width: 0;
+        }
+
+        /* RIGHT SIDEBAR */
+        .right-sidebar {
+            background-color: var(--bg-sidebar);
+            border-left: 1.5px solid var(--border-color);
+            padding: 22px 18px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 98px;
+            min-height: calc(100vh - 98px);
+        }
+        .rail-card {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-top: 3px solid var(--brand-dark);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .rail-card h3 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        .rail-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .rail-list a, .rail-list button {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-body);
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            line-height: 1.4;
+        }
+        .rail-list a:hover, .rail-list button:hover {
+            color: var(--brand-dark);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+        .rail-bullet {
+            color: var(--brand-accent);
+            font-weight: 800;
+        }
+        .rail-about p {
+            font-size: 0.81rem;
+            color: var(--text-body);
+            line-height: 1.52;
+        }
+        .rail-sub-form {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .rail-sub-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            outline: none;
+        }
+        .rail-sub-form input:focus { border-color: var(--brand-dark); }
+        .rail-sub-form button {
+            background-color: var(--brand-dark);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 8px 13px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .rail-sub-form button:hover { background-color: var(--brand-dark-hover); }
+        .rail-privacy {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 7px;
+        }
+
+        /* =========================================
+           4. DARK CONTRAST HERO, CATEGORY BANNERS & CARDS
+           ========================================= */
+        .hero-box {
+            background: var(--bg-hero-grad);
+            color: #ffffff;
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 18px rgba(11, 51, 43, 0.16);
+        }
+        .hero-box h1 {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin-bottom: 9px;
+        }
+        .hero-box p {
+            font-size: 0.96rem;
+            color: #d7ebe5;
+            max-width: 650px;
+            margin-bottom: 18px;
+        }
+        .hero-box strong { color: #ffffff; }
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .btn-primary {
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 9px 18px;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+        .btn-primary:hover { background-color: #e6f4f0; }
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: var(--radius-sm);
+            padding: 9px 18px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .btn-secondary:hover { background-color: rgba(255, 255, 255, 0.12); }
+        .quick-access {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 10px;
+            font-size: 0.78rem;
+            color: #b7d7cd;
+        }
+        .quick-access button {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+        .quick-access button:hover { background: rgba(255, 255, 255, 0.22); }
+
+        /* Category Visual Showcase Strip (Icons + Color Identity) */
+        .category-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .cat-tile {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+            box-shadow: var(--shadow-card);
+            text-align: left;
+        }
+        .cat-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--brand-dark);
+        }
+        .cat-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cat-inf-icon { background: var(--cat-inf-bg); color: var(--cat-inf); }
+        .cat-met-icon { background: var(--cat-met-bg); color: var(--cat-met); }
+        .cat-res-icon { background: var(--cat-res-bg); color: var(--cat-res); }
+        .cat-pub-icon { background: var(--cat-pub-bg); color: var(--cat-pub); }
+        .cat-tile-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.25;
+        }
+        .cat-tile-sub {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .section-head {
+            margin: 22px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--divider);
+        }
+        .section-head h2 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.015em;
+        }
+        .section-head p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            background: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            padding: 6px 13px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-body);
+        }
+        .tab-btn:hover { background-color: var(--bg-soft); color: var(--text-dark); }
+        .tab-btn.active {
+            background-color: var(--brand-dark);
+            border-color: var(--brand-dark);
+            color: #fff;
+        }
+
+        .sub-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 16px;
+        }
+        .sub-pill {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-pill);
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-body);
+        }
+        .sub-pill.active {
+            background-color: var(--brand-dark);
+            border-color: var(--brand-dark);
+            color: #ffffff;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+        .guide-card {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-top: 3.5px solid var(--brand-dark);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+            box-shadow: var(--shadow-card);
+        }
+        .guide-card[data-cat="Infectious Disease"] { border-top-color: var(--cat-inf); }
+        .guide-card[data-cat="Metabolic & NCD"] { border-top-color: var(--cat-met); }
+        .guide-card[data-cat="Respiratory"] { border-top-color: var(--cat-res); }
+        .guide-card[data-cat="Public Health"] { border-top-color: var(--cat-pub); }
+        .guide-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand-dark);
+            box-shadow: var(--shadow-hover);
+        }
+        .guide-card-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .guide-mini-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .guide-card h3 {
+            font-size: 0.99rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.25;
+        }
+        .guide-meta-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .guide-card p {
+            font-size: 0.83rem;
+            color: var(--text-body);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .source-badge {
+            font-size: 0.67rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+        .guide-card-foot {
+            border-top: 1px solid var(--divider);
+            padding-top: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .view-guide-link {
+            color: var(--brand-dark);
+            font-weight: 700;
+        }
+
+        .brief-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+        .brief-card {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-left: 4px solid var(--brand-dark);
+            border-radius: var(--radius);
+            padding: 16px;
+            cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            box-shadow: var(--shadow-card);
+        }
+        .brief-card:hover {
+            border-color: var(--brand-accent);
+            box-shadow: var(--shadow-hover);
+        }
+        .brief-card h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        .brief-card p {
+            font-size: 0.82rem;
+            color: var(--text-body);
+        }
+        .brief-author {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--brand-dark);
+            margin-top: 9px;
+        }
+
+        /* =========================================
+           5. ARTICLE / BLOG DETAIL VIEW + AUTHOR BYLINE
+           ========================================= */
+        .back-btn {
+            background: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 6px 12px;
+            color: var(--brand-dark);
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .back-btn:hover { background-color: var(--bg-soft); }
+
+        .detail-hero {
+            background: var(--bg-hero-grad);
+            color: #ffffff;
+            border-radius: var(--radius);
+            padding: 26px 28px;
+            margin-bottom: 18px;
+        }
+        .detail-hero h1 { font-size: 1.85rem; margin-bottom: 6px; }
+        .detail-hero p { color: #d7ebe5; font-size: 0.96rem; margin-bottom: 12px; }
+        .detail-hero .source-badge {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .author-byline {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: var(--radius-sm);
+            padding: 9px 14px;
+            margin-top: 6px;
+        }
+        .author-byline-light {
+            background-color: var(--bg-soft);
+            border: 1.5px solid var(--border-color);
+        }
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .author-byline-light .author-avatar {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+        }
+        .author-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+        .author-byline-light .author-name { color: var(--text-dark); }
+        .author-role {
+            font-size: 0.76rem;
+            color: #cde6de;
+            font-weight: 500;
+        }
+        .author-byline-light .author-role { color: var(--text-muted); }
+
+        .article-card {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-card);
+        }
+        .article-card h2 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--divider);
+        }
+        .article-card p {
+            font-size: 0.93rem;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+        .alert-card {
+            background-color: var(--bg-alert);
+            border: 1.5px solid var(--alert-border);
+        }
+        .alert-card h2 { color: #92400e; border-bottom-color: #fcd34d; }
+        .alert-card p { color: var(--alert-text); font-weight: 500; }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin: 14px 0 10px;
+            max-width: 460px;
+        }
+        .stepper::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            right: 14px;
+            height: 2.5px;
+            background-color: var(--border-strong);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--brand-dark);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        .step-flow-text {
+            font-size: 0.87rem;
+            color: var(--brand-dark);
+            font-weight: 700;
+        }
+
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1.5px solid var(--border-color);
+            margin-top: 14px;
+            box-shadow: var(--shadow-card);
+        }
+        .safe-col { background-color: var(--bg-safe); padding: 18px 20px; border-right: 1px solid var(--border-color); }
+        .avoid-col { background-color: var(--bg-avoid); padding: 18px 20px; }
+        .comparison-box h2 { font-size: 1.02rem; margin-bottom: 10px; color: var(--text-dark); }
+        .comparison-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            font-size: 0.89rem;
+            font-weight: 500;
+        }
+        .comparison-list li { display: flex; align-items: center; gap: 9px; }
+        .dot-safe { width: 11px; height: 11px; border-radius: 50%; background: #15803d; flex-shrink: 0; }
+        .dot-avoid { width: 11px; height: 11px; border-radius: 50%; background: #b91c1c; flex-shrink: 0; }
+
+        /* =========================================
+           6. FOOTER (HIGH-CONTRAST)
+           ========================================= */
+        .site-footer {
+            background-color: #0b2b24;
+            color: #d7ebe5;
+            border-top: 3px solid var(--brand-accent);
+            padding: 22px 24px;
+        }
+        .footer-inner {
+            max-width: 1460px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .footer-left {
+            font-size: 0.79rem;
+            color: #c2dbd3;
+            max-width: 780px;
+            line-height: 1.55;
+        }
+        .footer-left strong { color: #ffffff; }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .footer-links button {
+            background: none;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .footer-links button:hover { text-decoration: underline; }
+
+        /* =========================================
+           7. RESPONSIVE (TABLET & MOBILE)
+           ========================================= */
+        @media (max-width: 1160px) {
+            .portal-shell {
+                grid-template-columns: 220px minmax(0, 1fr);
+            }
+            .right-sidebar {
+                grid-column: 1 / -1;
+                position: static;
+                min-height: auto;
+                border-left: none;
+                border-top: 1.5px solid var(--border-color);
+                padding: 20px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .category-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 780px) {
+            .mobile-menu-btn { display: inline-flex; align-items: center; gap: 5px; }
+            .header-inner {
+                height: auto;
+                flex-wrap: wrap;
+                padding: 10px 14px;
+                gap: 10px;
+            }
+            .header-search { order: 3; max-width: 100%; flex-basis: 100%; }
+            .header-actions { gap: 10px; }
+            .header-link { display: none; }
+            .portal-shell { grid-template-columns: 1fr; }
+            .left-sidebar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 275px;
+                height: 100vh;
+                max-height: 100vh;
+                z-index: 300;
+                box-shadow: 4px 0 24px rgba(0, 0, 0, 0.28);
+            }
+            .left-sidebar.open { display: block; }
+            .mobile-drawer-close {
+                display: block !important;
+                margin-bottom: 12px;
+                background: var(--brand-dark);
+                color: #ffffff;
+                border: none;
+                padding: 7px 14px;
+                border-radius: var(--radius-sm);
+                font-size: 0.82rem;
+                font-weight: 700;
+            }
+            .center-main { padding: 16px 14px 28px; }
+            .category-strip, .guide-grid, .brief-grid, .comparison-box, .right-sidebar {
+                grid-template-columns: 1fr;
+            }
+            .safe-col { border-right: none; border-bottom: 1px solid var(--border-color); }
+            .hero-box, .detail-hero { padding: 20px 18px; }
+            .hero-box h1, .detail-hero h1 { font-size: 1.48rem; }
+        }
+        .mobile-drawer-close { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open navigation menu">&#9776; Topics</button>
+                <div class="brand" onclick="showOverview()">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                            <path d="M12 8v8M8 12h8"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-title">MedBrief by Roushan</div>
+                        <div class="brand-sub">Evidence-Based Preventive Health Portal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="globalSearch" placeholder="Search 80 diseases, mechanisms, and guidelines..." oninput="handleSearch(this.value)">
+            </div>
+
+            <div class="header-actions">
+                <button class="header-link" onclick="showStaticView('about')">About</button>
+                <button class="header-link" onclick="showStaticView('contact')">Contact</button>
+                <button class="header-link" onclick="showStaticView('disclaimer')">Disclaimer</button>
+                <button class="header-cta" onclick="scrollToSubscribe()">Subscribe for Alerts</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Status Strip -->
+    <div class="status-bar">
+        <span class="status-dot"></span>
+        <span>Referenced from Standard Medical Textbooks, WHO, ICMR &amp; CDC Guidelines &middot; Updated Dec 2026</span>
+    </div>
+
+    <!-- 3-Column Portal Shell -->
+    <div class="portal-shell">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar" id="leftSidebar" aria-label="Navigation and Topics">
+            <button class="mobile-drawer-close" onclick="toggleMobileMenu()">&times; Close Menu</button>
+
+            <div class="nav-group-label">Navigation &amp; Topics</div>
+            <button class="side-nav-btn active" data-side="overview" onclick="showOverview()">
+                <span class="side-nav-btn-inner">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    Overview
+                </span>
+            </button>
+
+            <div class="nav-group-label">Disease Topics</div>
+            <button class="side-nav-btn" data-side="Infectious Disease" onclick="openCategory('Infectious Disease')">
+                <span class="side-nav-btn-inner">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>
+                    Infectious &amp; Vector
+                </span>
+                <span class="nav-count">20</span>
+            </button>
+            <button class="side-nav-btn" data-side="Metabolic & NCD" onclick="openCategory('Metabolic & NCD')">
+                <span class="side-nav-btn-inner">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Metabolic &amp; NCD
+                </span>
+                <span class="nav-count">20</span>
+            </button>
+            <button class="side-nav-btn" data-side="Respiratory" onclick="openCategory('Respiratory')">
+                <span class="side-nav-btn-inner">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v8M9 12c-3 0-5 2-5 5v2h5v-7zM15 12c3 0 5 2 5 5v2h-5v-7z"/></svg>
+                    Respiratory
+                </span>
+                <span class="nav-count">20</span>
+            </button>
+            <button class="side-nav-btn" data-side="Public Health" onclick="openCategory('Public Health')">
+                <span class="side-nav-btn-inner">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+                    Public Health
+                </span>
+                <span class="nav-count">20</span>
+            </button>
+
+            <div class="nav-group-label">Pathology Basics</div>
+            <button class="side-nav-btn" onclick="openCategory('All')">All 80 Disease Guides</button>
+            <button class="side-nav-btn" onclick="openDisease('type-2-diabetes')">Disease Mechanisms</button>
+            <button class="side-nav-btn" onclick="openDisease('hypertension')">Risk Factors &amp; Screening</button>
+            <button class="side-nav-btn" onclick="openDisease('hand-hygiene-wash')">Prevention Strategies</button>
+
+            <div class="nav-group-label">Public Health Guidelines</div>
+            <button class="side-nav-btn" onclick="showStaticView('blog')">WHO Guideline Updates</button>
+            <button class="side-nav-btn" onclick="showStaticView('blog')">ICMR Advisories (India)</button>
+            <button class="side-nav-btn" onclick="showStaticView('blog')">CDC Briefs</button>
+
+            <div class="nav-group-label">Surveillance &amp; Tools</div>
+            <button class="side-nav-btn" onclick="openDisease('seasonal-viral-respiratory')">Seasonal Alerts</button>
+            <button class="side-nav-btn" onclick="showStaticView('disclaimer')">Editorial Policy &amp; Trust</button>
+            <button class="side-nav-btn" onclick="showStaticView('about')">About Roushan</button>
+        </aside>
+
+        <!-- CENTER MAIN CONTENT -->
+        <main class="center-main">
+
+            <!-- VIEW 1: OVERVIEW -->
+            <div id="view-overview">
+                <section class="hero-box">
+                    <h1>Clear, evidence-based health education.</h1>
+                    <p>Understanding disease mechanisms, preventive strategies, and public health guideline updates&mdash;written simply and clearly by <strong>Roushan Ahmed, MBBS 3rd Year Student</strong>.</p>
+                    <div class="hero-btns">
+                        <button class="btn-primary" onclick="openCategory('All')">Explore Disease Guides (80)</button>
+                        <button class="btn-secondary" onclick="showStaticView('blog')">Public Health Advisories</button>
+                    </div>
+                    <div class="quick-access">
+                        <span>Quick Access:</span>
+                        <button onclick="openDisease('dengue')">Dengue Prevention</button>
+                        <button onclick="openDisease('type-2-diabetes')">Type 2 Diabetes</button>
+                        <button onclick="openDisease('influenza')">Seasonal Flu</button>
+                        <button onclick="openDisease('typhoid')">Typhoid Watch</button>
+                    </div>
+                </section>
+
+                <!-- Visual Category Icon Tiles -->
+                <div class="category-strip">
+                    <button class="cat-tile" onclick="openCategory('Infectious Disease')">
+                        <div class="cat-icon-box cat-inf-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>
+                        </div>
+                        <div>
+                            <div class="cat-tile-title">Infectious</div>
+                            <div class="cat-tile-sub">20 guides</div>
+                        </div>
+                    </button>
+                    <button class="cat-tile" onclick="openCategory('Metabolic & NCD')">
+                        <div class="cat-icon-box cat-met-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <div>
+                            <div class="cat-tile-title">Metabolic &amp; NCD</div>
+                            <div class="cat-tile-sub">20 guides</div>
+                        </div>
+                    </button>
+                    <button class="cat-tile" onclick="openCategory('Respiratory')">
+                        <div class="cat-icon-box cat-res-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v8M9 12c-3 0-5 2-5 5v2h5v-7zM15 12c3 0 5 2 5 5v2h-5v-7z"/></svg>
+                        </div>
+                        <div>
+                            <div class="cat-tile-title">Respiratory</div>
+                            <div class="cat-tile-sub">20 guides</div>
+                        </div>
+                    </button>
+                    <button class="cat-tile" onclick="openCategory('Public Health')">
+                        <div class="cat-icon-box cat-pub-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+                        </div>
+                        <div>
+                            <div class="cat-tile-title">Public Health</div>
+                            <div class="cat-tile-sub">20 guides</div>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="section-head">
+                    <h2>Featured Disease Guides</h2>
+                    <p>Clinically structured disease briefs referencing standard medical textbooks, WHO, ICMR, and CDC guidelines.</p>
+                </div>
+
+                <div class="tab-bar" id="homeTabBar">
+                    <button class="tab-btn active" onclick="renderHomeGuides('All', this)">All Guides</button>
+                    <button class="tab-btn" onclick="renderHomeGuides('Infectious Disease', this)">Infectious</button>
+                    <button class="tab-btn" onclick="renderHomeGuides('Metabolic & NCD', this)">Metabolic &amp; NCD</button>
+                    <button class="tab-btn" onclick="renderHomeGuides('Respiratory', this)">Respiratory</button>
+                    <button class="tab-btn" onclick="renderHomeGuides('Public Health', this)">Public Health</button>
+                </div>
+
+                <div class="guide-grid" id="homeGuidesGrid"></div>
+
+                <div class="section-head" style="margin-top:28px;">
+                    <h2>Latest Public Health Briefs &amp; Updates</h2>
+                </div>
+                <div class="brief-grid" id="homeBriefsGrid"></div>
+            </div>
+
+            <!-- VIEW 2: FULL CATEGORY / SEARCH LIST -->
+            <div id="view-library" class="hidden">
+                <button class="back-btn" onclick="showOverview()">&larr; Back to Overview</button>
+                <div class="section-head" style="margin-top:4px;">
+                    <h2 id="libraryTitle">All Disease Guides</h2>
+                    <p id="librarySubtitle">Showing 80 evidence-based guides</p>
+                </div>
+                <div class="sub-filter-bar" id="subFilterBar"></div>
+                <div class="guide-grid" id="libraryGrid"></div>
+            </div>
+
+            <!-- VIEW 3: DISEASE DETAIL VIEW -->
+            <div id="view-disease-detail" class="hidden">
+                <button class="back-btn" onclick="openCategory(currentCategory)">&larr; Back to Disease Guides</button>
+                <div id="diseaseDetailBody"></div>
+            </div>
+
+            <!-- VIEW 4: BLOG / PUBLIC HEALTH ADVISORIES -->
+            <div id="view-blog" class="hidden">
+                <button class="back-btn" onclick="showOverview()">&larr; Back to Overview</button>
+                <div class="section-head" style="margin-top:4px;">
+                    <h2>Public Health Briefs &amp; Advisories</h2>
+                    <p>Written and curated by Roushan Ahmed, MBBS 3rd Year Student.</p>
+                </div>
+                <div class="brief-grid" id="fullBlogGrid"></div>
+            </div>
+
+            <!-- VIEW 5: SINGLE BLOG ARTICLE VIEW -->
+            <div id="view-blog-detail" class="hidden">
+                <button class="back-btn" onclick="showStaticView('blog')">&larr; Back to Public Health Briefs</button>
+                <div id="blogDetailBody"></div>
+            </div>
+
+            <!-- VIEW 6: ABOUT / CONTACT / DISCLAIMER -->
+            <div id="view-about" class="hidden">
+                <button class="back-btn" onclick="showOverview()">&larr; Back to Overview</button>
+                <div class="article-card">
+                    <h2>About MedBrief by Roushan</h2>
+                    <div class="author-byline author-byline-light" style="margin:10px 0 16px;">
+                        <div class="author-avatar">RA</div>
+                        <div>
+                            <div class="author-name">Roushan Ahmed</div>
+                            <div class="author-role">MBBS 3rd Year Student &middot; Founder &amp; Editor</div>
+                        </div>
+                    </div>
+                    <p>MedBrief by Roushan is an educational preventive health portal created to make disease pathology, early warning signs, and public health guidelines easy to understand for everyone.</p>
+                    <p style="margin-top:10px;">Every article focuses on general disease mechanisms, prevention, and when to seek medical care—referencing standard medical textbooks as well as official bodies such as WHO, ICMR, and CDC—rather than personal diagnosis or prescriptions.</p>
+                </div>
+            </div>
+
+            <div id="view-contact" class="hidden">
+                <button class="back-btn" onclick="showOverview()">&larr; Back to Overview</button>
+                <div class="article-card">
+                    <h2>Contact &amp; Feedback</h2>
+                    <p>Have a topic suggestion or notice a guideline update? Use the <strong>Stay informed, stay calm</strong> alert box on the right sidebar to stay connected.</p>
+                </div>
+            </div>
+
+            <div id="view-disclaimer" class="hidden">
+                <button class="back-btn" onclick="showOverview()">&larr; Back to Overview</button>
+                <div class="article-card">
+                    <h2>Editorial Policy &amp; Educational Disclaimer</h2>
+                    <p>All content on <strong>MedBrief by Roushan</strong> is strictly for educational and informational purposes. Information is synthesized from <strong>standard medical textbooks</strong> (pathology, community medicine, and clinical reference texts) alongside publicly available official guidelines from <strong>WHO, ICMR, CDC, NTEP, and NCVBDC</strong>.</p>
+                    <p style="margin-top:10px;">It does not constitute personal medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional for individual health concerns or emergencies.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar" aria-label="Guidelines and updates">
+            <div class="rail-card">
+                <h3>Quick Guideline Links</h3>
+                <ul class="rail-list">
+                    <li><a href="https://www.who.int/news-room/fact-sheets" target="_blank" rel="noopener"><span class="rail-bullet">&bull;</span> WHO Disease Fact Sheets</a></li>
+                    <li><a href="https://www.icmr.gov.in/" target="_blank" rel="noopener"><span class="rail-bullet">&bull;</span> ICMR Health Guidelines</a></li>
+                    <li><a href="https://www.cdc.gov/" target="_blank" rel="noopener"><span class="rail-bullet">&bull;</span> CDC Prevention Manuals</a></li>
+                    <li><a href="https://ncvbdc.mohfw.gov.in/" target="_blank" rel="noopener"><span class="rail-bullet">&bull;</span> National Vector Borne Disease Control</a></li>
+                </ul>
+            </div>
+
+            <div class="rail-card">
+                <h3>Seasonal Health Watch</h3>
+                <ul class="rail-list">
+                    <li><button onclick="openDisease('seasonal-viral-respiratory')"><span class="rail-bullet">&bull;</span> Winter Respiratory Protection</button></li>
+                    <li><button onclick="openDisease('dengue')"><span class="rail-bullet">&bull;</span> Vector Breeding Prevention</button></li>
+                    <li><button onclick="openDisease('immunization-schedule')"><span class="rail-bullet">&bull;</span> Immunization Schedules</button></li>
+                </ul>
+            </div>
+
+            <div class="rail-card rail-about">
+                <h3>About Roushan</h3>
+                <p><strong>Roushan Ahmed</strong> &mdash; <strong>MBBS 3rd Year Student</strong>. Synthesizing standard medical textbook pathology into accessible, evidence-based preventive briefs aligned with official health bodies.</p>
+            </div>
+
+            <div class="rail-card" id="subscribeCard">
+                <h3>Stay informed, stay calm.</h3>
+                <p style="font-size:0.79rem; color:var(--text-body);">Weekly health insights, gently delivered. One disease brief and guideline update per week.</p>
+                <form name="medbrief-subscribe" method="POST" data-netlify="true" class="rail-sub-form" onsubmit="handleSubscribe(event)">
+                    <input type="hidden" name="form-name" value="medbrief-subscribe">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+                <div class="rail-privacy" id="subMsg">Zero spam. Your data is private.</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- High-Contrast Footer with Textbook + Guideline Disclaimer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <strong>MedBrief by Roushan</strong> &mdash; Evidence-based preventive health education by <strong>Roushan Ahmed (MBBS 3rd Year Student)</strong>.<br>
+                <strong>Disclaimer:</strong> Content on this site is purely educational and informational, compiled using <strong>standard medical textbooks</strong> alongside official <strong>WHO, ICMR, and CDC guidelines</strong>. It does not constitute personal medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+            </div>
+            <div class="footer-links">
+                <button onclick="showStaticView('disclaimer')">Disclaimer</button>
+                <button onclick="showStaticView('disclaimer')">Editorial Policy</button>
+                <button onclick="showStaticView('blog')">Sources</button>
+                <button onclick="showStaticView('about')">About Roushan</button>
+                <button onclick="showStaticView('contact')">Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const diseases = [{"id": "type-2-diabetes", "title": "Type 2 Diabetes", "category": "Metabolic & NCD", "subcategory": "Endocrine & Metabolic", "subtitle": "A chronic metabolic condition affecting how the body regulates blood glucose over time.", "reviewed": "Reviewed Dec 2026", "readTime": "6 min read", "intro": "Type 2 diabetes develops when body tissues become resistant to insulin and the pancreas cannot produce enough insulin to keep blood glucose within a normal range. Early recognition and sustained lifestyle measures significantly reduce long-term complications.", "overview": "Chronic hyperglycemia resulting from peripheral insulin resistance and progressive beta-cell dysfunction.", "causes": "Genetics, excess visceral adiposity, sedentary habits, refined-carbohydrate diets, advancing age, and history of gestational diabetes.", "steps": ["Insulin resistance in liver & muscle", "Compensatory hyperinsulinemia", "Beta-cell exhaustion & hyperglycemia", "Micro/macrovascular stress"], "symptoms": "Increased thirst (polydipsia), frequent urination (polyuria), unexplained fatigue, blurred vision, slow-healing wounds, and recurrent skin or urinary infections.", "seeDoctor": "Seek evaluation if you notice persistent thirst, frequent urination, unexplained weight loss, numbness in feet, or non-healing sores.", "prevention": "Maintain a healthy waist circumference, engage in at least 150 minutes of moderate aerobic activity weekly, prioritize fiber-rich whole foods, and undergo periodic HbA1c or fasting glucose screening.", "facts": {"Type": "Chronic NCD", "Onset": "Gradual", "Screening": "Fasting glucose / HbA1c", "Prevention": "Lifestyle & weight"}, "safe": ["Walk 30 minutes daily", "Eat regular fiber-rich balanced meals", "Schedule routine glucose and eye checks"], "avoid": ["Sugary beverages and refined snacks", "Long uninterrupted sitting", "Ignoring foot injuries or numbness"]}, {"id": "type-1-diabetes", "title": "Type 1 Diabetes", "category": "Metabolic & NCD", "subcategory": "Endocrine & Metabolic", "subtitle": "An autoimmune condition causing absolute insulin deficiency, typically presenting in youth.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Type 1 diabetes results from autoimmune destruction of pancreatic beta cells, leading to a lifelong requirement for exogenous insulin alongside careful glucose monitoring.", "overview": "Autoimmune beta-cell destruction causing absolute insulin deficiency and ketosis-prone hyperglycemia.", "causes": "Genetic susceptibility (such as HLA-DR3/DR4) combined with poorly understood environmental or viral triggers.", "steps": ["Autoimmune priming", "Insulitis & beta-cell loss", "Insulin deficiency", "Hyperglycemia & ketoacidosis risk"], "symptoms": "Rapid onset of intense thirst, frequent urination, pronounced weight loss, fatigue, abdominal pain, and fruity-smelling breath during ketoacidosis.", "seeDoctor": "Seek urgent medical care for nausea, vomiting, rapid deep breathing, confusion, or severe fatigue alongside high thirst and urination.", "prevention": "There is currently no established primary prevention; early awareness of warning symptoms prevents life-threatening diabetic ketoacidosis (DKA) at diagnosis.", "facts": {"Type": "Autoimmune NCD", "Onset": "Rapid (days–weeks)", "Key Risk": "Diabetic ketoacidosis", "Management": "Lifelong insulin"}, "safe": ["Learn early DKA warning signs", "Monitor blood glucose regularly", "Wear medical identification if diagnosed"], "avoid": ["Skipping insulin doses", "Ignoring persistent vomiting", "Delaying urgent care for rapid breathing"]}, {"id": "hypertension", "title": "Hypertension (High BP)", "category": "Metabolic & NCD", "subcategory": "Cardiovascular", "subtitle": "Persistent elevation of arterial blood pressure that silently strains vital organs over time.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Hypertension is one of the leading modifiable risk factors for stroke, heart failure, and chronic kidney disease. Because it rarely produces early warning signs, routine measurement is essential.", "overview": "Sustained elevated systemic arterial pressure increasing cardiac afterload and damaging arterial endothelium.", "causes": "High dietary sodium, physical inactivity, obesity, family history, chronic stress, tobacco use, excess alcohol, or secondary kidney/endocrine disorders.", "steps": ["Endothelial dysfunction", "Increased vascular resistance", "Arterial wall remodeling", "Target organ damage"], "symptoms": "Usually asymptomatic; severe elevations may cause headache, dizziness, blurred vision, chest tightness, or nosebleeds.", "seeDoctor": "Consult a doctor for consistently elevated readings (e.g., ≥140/90 mmHg), or urgently for severe headache, chest pain, shortness of breath, or vision changes.", "prevention": "Limit dietary sodium (<5 g salt/day), follow a DASH-style diet rich in fruits and vegetables, exercise regularly, limit alcohol, and avoid tobacco.", "facts": {"Type": "Chronic NCD", "Onset": "Gradual / Silent", "Screening": "Periodic BP checks", "Target Organs": "Heart, brain, kidneys"}, "safe": ["Check blood pressure regularly", "Reduce sodium and processed foods", "Practice stress management & aerobic exercise"], "avoid": ["Excess salt and pickled/packaged foods", "Smoking or excess alcohol", "Stopping prescribed BP therapy abruptly"]}, {"id": "dyslipidemia", "title": "Dyslipidemia & Atherosclerosis", "category": "Metabolic & NCD", "subcategory": "Cardiovascular", "subtitle": "Abnormal blood lipid levels driving fatty plaque buildup inside arterial walls.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Dyslipidemia involves elevated LDL cholesterol or triglycerides, or low HDL cholesterol. Over decades, these lipid abnormalities promote atherosclerosis and narrow vital arteries.", "overview": "Lipid-driven chronic inflammatory remodeling of medium and large arterial walls.", "causes": "Diets high in trans and saturated fats, sedentary lifestyle, genetics (e.g., familial hypercholesterolemia), diabetes, and smoking.", "steps": ["LDL enters arterial intima", "Oxidation & macrophage uptake", "Foam cell & fatty streak", "Fibrous plaque narrowing"], "symptoms": "No direct symptoms until plaque restricts blood flow, causing exertional chest pain (angina) or limb cramping.", "seeDoctor": "Get a lipid profile checked periodically, especially with a family history of early heart disease, diabetes, or high blood pressure.", "prevention": "Replace trans/saturated fats with unsaturated fats, eat soluble fiber (oats, legumes), stay active, and avoid tobacco smoke.", "facts": {"Type": "Metabolic / Vascular", "Onset": "Gradual", "Screening": "Fasting lipid profile", "Hallmark": "Arterial plaque"}, "safe": ["Eat oats, legumes, nuts, and vegetables", "Exercise at least 30 minutes most days", "Schedule periodic lipid screening"], "avoid": ["Trans fats and repeated deep-fried oils", "Tobacco smoke", "Prolonged sedentary routines"]}, {"id": "coronary-artery-disease", "title": "Coronary Artery Disease (CAD)", "category": "Metabolic & NCD", "subcategory": "Cardiovascular", "subtitle": "Narrowing of the heart's blood vessels reducing oxygen delivery to the myocardium.", "reviewed": "Reviewed Dec 2026", "readTime": "6 min read", "intro": "Coronary artery disease develops when atherosclerotic plaques narrow the coronary arteries supplying the heart muscle, increasing the risk of angina and myocardial infarction.", "overview": "Imbalance between myocardial oxygen supply and demand due to epicardial coronary narrowing.", "causes": "Hypertension, dyslipidemia, diabetes, tobacco smoking, obesity, family history, and chronic physical inactivity.", "steps": ["Plaque buildup in coronaries", "Reduced blood flow reserve", "Ischemia during exertion", "Acute plaque rupture risk"], "symptoms": "Exertional chest pressure or tightness (angina), pain radiating to the arm/jaw/back, shortness of breath, sweating, or fatigue.", "seeDoctor": "Seek emergency care immediately for resting chest pain lasting more than a few minutes, cold sweats, jaw/arm pain, or sudden breathlessness.", "prevention": "Control blood pressure, lipids, and blood sugar; avoid all tobacco; maintain regular cardiovascular exercise and a heart-healthy diet.", "facts": {"Type": "Cardiovascular NCD", "Urgent Sign": "Chest pressure at rest", "Main Driver": "Atherosclerosis", "Key Step": "Risk factor control"}, "safe": ["Follow a heart-healthy balanced diet", "Stay physically active as cleared", "Manage BP, sugar, and cholesterol"], "avoid": ["Smoking and secondhand smoke", "Ignoring exertional chest discomfort", "High-sodium, trans-fat-heavy diets"]}, {"id": "heart-failure", "title": "Heart Failure", "category": "Metabolic & NCD", "subcategory": "Cardiovascular", "subtitle": "A condition where the heart cannot pump blood efficiently enough to meet body demands.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Heart failure is a chronic clinical syndrome resulting from structural or functional impairment of ventricular filling or ejection, often following long-standing hypertension or prior heart attack.", "overview": "Reduced cardiac output or elevated filling pressures leading to systemic and pulmonary congestion.", "causes": "Coronary artery disease, long-term uncontrolled hypertension, cardiomyopathies, valvular heart disease, and chronic arrhythmias.", "steps": ["Cardiac injury or overload", "Neurohormonal activation", "Ventricular remodeling", "Fluid congestion & fatigue"], "symptoms": "Shortness of breath on exertion or when lying flat (orthopnea), swollen ankles/legs (edema), rapid weight gain from fluid, and persistent fatigue.", "seeDoctor": "See a doctor promptly for worsening leg swelling, sudden weight gain (2+ kg in days), needing extra pillows to sleep, or new breathlessness.", "prevention": "Early detection and control of high blood pressure, diabetes, and coronary disease, plus avoiding excess alcohol and tobacco.", "facts": {"Type": "Chronic Cardiovascular", "Hallmark": "Fluid congestion", "Key Check": "Daily weight & BP", "Prevention": "Manage BP & CAD"}, "safe": ["Limit dietary sodium as advised", "Monitor weight and swelling regularly", "Keep routine cardiology follow-ups"], "avoid": ["High-salt meals", "Ignoring rapid weight gain", "Excess fluid/alcohol intake"]}, {"id": "ischemic-stroke", "title": "Stroke (Brain Attack)", "category": "Metabolic & NCD", "subcategory": "Cardiovascular", "subtitle": "Sudden interruption of blood supply to the brain causing rapid neurological deficits.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Stroke occurs when a cerebral blood vessel is blocked (ischemic) or ruptures (hemorrhagic). Rapid recognition using FAST is vital because brain tissue is lost every minute.", "overview": "Acute focal neurological deficit caused by cerebral ischemia or intracranial hemorrhage.", "causes": "Uncontrolled hypertension, atrial fibrillation, carotid atherosclerosis, diabetes, smoking, and high cholesterol.", "steps": ["Vessel blockage or rupture", "Focal cerebral ischemia", "Neuronal injury & edema", "Acute neurological deficit"], "symptoms": "Sudden face drooping, arm or leg weakness on one side, slurred or confused speech, sudden vision loss, severe headache, or loss of balance.", "seeDoctor": "Treat any FAST sign (Face drooping, Arm weakness, Speech difficulty, Time to call emergency services) as a life-threatening emergency.", "prevention": "Strict blood pressure control, managing atrial fibrillation and diabetes, quitting smoking, regular exercise, and balanced nutrition.", "facts": {"Type": "Neurovascular NCD", "Emergency": "FAST signs", "Top Risk": "Hypertension", "Time": "Minutes matter"}, "safe": ["Memorize FAST warning signs", "Control blood pressure consistently", "Stay active and smoke-free"], "avoid": ["Delaying emergency care", "Ignoring mini-strokes (TIAs)", "Uncontrolled hypertension"]}, {"id": "hypothyroidism", "title": "Hypothyroidism", "category": "Metabolic & NCD", "subcategory": "Endocrine & Metabolic", "subtitle": "An underactive thyroid gland that slows the body's baseline metabolic rate.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Hypothyroidism occurs when the thyroid gland produces insufficient thyroid hormones (T3 and T4), affecting energy, temperature regulation, digestion, and heart rate.", "overview": "Deficiency of thyroid hormones causing generalized slowing of metabolic processes.", "causes": "Autoimmune thyroiditis (Hashimoto's), iodine deficiency, prior thyroid surgery or radiation, and certain medications.", "steps": ["Autoimmune/iodine insult", "Reduced T3/T4 synthesis", "Elevated pituitary TSH", "Slowed systemic metabolism"], "symptoms": "Persistent fatigue, cold intolerance, unexplained weight gain, constipation, dry skin, hair thinning, and low mood.", "seeDoctor": "Consult a physician if you experience ongoing fatigue, cold intolerance, neck swelling (goiter), or menstrual irregularities.", "prevention": "Using iodized salt prevents iodine-deficiency hypothyroidism; autoimmune causes are not directly preventable but are easily detected with a TSH blood test.", "facts": {"Type": "Endocrine NCD", "Screening": "Serum TSH", "Common Cause": "Hashimoto's / Iodine", "Onset": "Gradual"}, "safe": ["Use iodized salt in moderation", "Get TSH tested if symptomatic", "Attend routine endocrine follow-ups"], "avoid": ["Self-medicating with iodine supplements", "Ignoring prolonged fatigue", "Stopping thyroid checks"]}, {"id": "hyperthyroidism", "title": "Hyperthyroidism", "category": "Metabolic & NCD", "subcategory": "Endocrine & Metabolic", "subtitle": "An overactive thyroid gland accelerating metabolism and cardiovascular demand.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Hyperthyroidism results from excessive production and release of thyroid hormones, most commonly due to Graves' disease or toxic nodular goiter.", "overview": "Thyrotoxic state causing increased basal metabolic rate and sympathetic nervous system sensitivity.", "causes": "Graves' disease (autoimmune), toxic multinodular goiter, toxic adenoma, or transient thyroiditis.", "steps": ["Excess thyroid stimulation", "Overproduction of T3/T4", "Suppressed pituitary TSH", "Hypermetabolic symptoms"], "symptoms": "Unintentional weight loss, rapid or irregular heartbeat (palpitations), heat intolerance, sweating, hand tremors, anxiety, and frequent stools.", "seeDoctor": "Seek prompt care for unexplained weight loss with palpitations, eye bulging, or fever/confusion (signs of thyroid storm).", "prevention": "Not generally preventable, though avoiding excess iodine and tobacco smoking lowers risk of Graves' eye disease complications.", "facts": {"Type": "Endocrine NCD", "Screening": "TSH, Free T4", "Common Cause": "Graves' disease", "Onset": "Weeks–months"}, "safe": ["Seek evaluation for palpitations", "Avoid smoking to protect eyes", "Follow scheduled lab monitoring"], "avoid": ["Excess iodine-rich supplements", "Ignoring rapid heart rate", "Delaying medical evaluation"]}, {"id": "pcos", "title": "PCOS (Polycystic Ovary Syndrome)", "category": "Metabolic & NCD", "subcategory": "Endocrine & Metabolic", "subtitle": "A common hormonal and metabolic condition affecting ovulation and insulin sensitivity.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Polycystic Ovary Syndrome combines reproductive hormone imbalances with metabolic features such as insulin resistance, increasing long-term risk of Type 2 diabetes and dyslipidemia.", "overview": "Endocrine-metabolic disorder characterized by hyperandrogenism, ovulatory dysfunction, and often polycystic ovarian morphology.", "causes": "Complex interplay of genetics, insulin resistance, low-grade inflammation, and elevated androgen production.", "steps": ["Insulin resistance / LH excess", "Increased ovarian androgens", "Disrupted ovulation", "Irregular cycles & metabolic risk"], "symptoms": "Irregular or missed periods, excess facial/body hair (hirsutism), acne, scalp hair thinning, and weight gain.", "seeDoctor": "Consult a gynecologist or physician for persistent irregular cycles, difficulty conceiving, or sudden acne and excess hair growth.", "prevention": "While not strictly preventable, early lifestyle habits—regular strength and aerobic exercise, balanced low-glycemic nutrition, and healthy weight—greatly reduce metabolic risk.", "facts": {"Type": "Endocrine / Metabolic", "Long-term Risk": "Type 2 diabetes", "Core Pillar": "Lifestyle & exercise", "Diagnosis": "Clinical + labs/US"}, "safe": ["Prioritize balanced whole-food meals", "Combine walking with resistance training", "Track menstrual cycles regularly"], "avoid": ["Crash diets", "Excess refined sugars", "Ignoring long-term metabolic screening"]}, {"id": "masld", "title": "Fatty Liver Disease (MASLD)", "category": "Metabolic & NCD", "subcategory": "Digestive & Renal", "subtitle": "Excess fat buildup inside liver cells linked to metabolic risk factors.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Metabolic Dysfunction-Associated Steatotic Liver Disease (formerly NAFLD) occurs when excess fat accumulates in the liver in people with metabolic risk factors rather than heavy alcohol use.", "overview": "Hepatic steatosis that can progress to inflammation (steatohepatitis), fibrosis, and eventually cirrhosis if unaddressed.", "causes": "Insulin resistance, obesity, Type 2 diabetes, dyslipidemia, high-fructose/ultra-processed diets, and sedentary behavior.", "steps": ["Insulin resistance", "Fat buildup in hepatocytes", "Oxidative stress & inflammation", "Fibrosis & scarring risk"], "symptoms": "Often silent in early stages; may cause mild fatigue or vague right upper abdominal discomfort.", "seeDoctor": "See a doctor if liver enzyme tests are elevated, or if you notice persistent fatigue, jaundice, abdominal swelling, or easy bruising.", "prevention": "Gradual, sustainable weight loss (if overweight), limiting refined sugars and sugary drinks, regular exercise, and avoiding alcohol.", "facts": {"Type": "Metabolic Liver NCD", "Reversible": "Often in early stage", "Screening": "LFTs / Ultrasound", "Top Action": "Weight & exercise"}, "safe": ["Exercise regularly (aerobic + strength)", "Cut down sugary drinks & refined carbs", "Avoid alcohol to protect liver"], "avoid": ["Ultra-processed high-fructose foods", "Rapid crash dieting", "Unprescribed herbal liver supplements"]}, {"id": "ckd", "title": "Chronic Kidney Disease (CKD)", "category": "Metabolic & NCD", "subcategory": "Digestive & Renal", "subtitle": "Gradual, long-term loss of kidney filtering function over months or years.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "CKD damages the nephrons responsible for filtering waste and balancing fluids and electrolytes. Diabetes and high blood pressure account for the majority of cases.", "overview": "Progressive decline in glomerular filtration rate (eGFR) and/or persistent albuminuria lasting 3 months or more.", "causes": "Long-standing diabetes, uncontrolled hypertension, chronic glomerulonephritis, polycystic kidney disease, and frequent nephrotoxic drug use.", "steps": ["Microvascular/nephron injury", "Protein leakage in urine", "Progressive nephron scarring", "Declining eGFR & waste buildup"], "symptoms": "Silent early on; later stages cause swelling in legs/around eyes, fatigue, foamy urine, poor appetite, nausea, and reduced urine output.", "seeDoctor": "Seek evaluation for foamy urine, persistent swelling, unexplained fatigue, or annually if you have diabetes or hypertension.", "prevention": "Keep blood sugar and blood pressure well controlled, stay adequately hydrated, limit salt, and avoid routine unsupervised use of NSAID painkillers.", "facts": {"Type": "Chronic Renal NCD", "Screening": "Creatinine/eGFR & urine", "Top Causes": "Diabetes & BP", "Key Avoid": "Chronic NSAIDs"}, "safe": ["Monitor BP and blood sugar closely", "Do annual kidney screening if at risk", "Stay hydrated moderately"], "avoid": ["Frequent unprescribed NSAID painkillers", "High-sodium diets", "Ignoring foamy urine or swelling"]}, {"id": "gout", "title": "Gout", "category": "Metabolic & NCD", "subcategory": "Musculoskeletal", "subtitle": "Inflammatory arthritis triggered by uric acid crystal deposition in joints.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Gout causes sudden, intensely painful attacks of joint inflammation—most classically at the base of the big toe—when elevated blood uric acid forms needle-shaped crystals.", "overview": "Monosodium urate crystal arthropathy driven by hyperuricemia.", "causes": "Purine-rich diets (organ meats, excess red meat/seafood), sugary fructose drinks, alcohol (especially beer), obesity, dehydration, and CKD.", "steps": ["Elevated blood uric acid", "Crystal deposition in joints", "Neutrophil activation", "Acute red, swollen joint"], "symptoms": "Sudden, severe joint pain (often overnight), redness, warmth, and swelling in one joint, typically the big toe, ankle, or knee.", "seeDoctor": "Consult a physician for sudden hot, swollen joints to rule out joint infection and evaluate long-term uric acid management.", "prevention": "Stay well hydrated, limit alcohol and fructose-sweetened beverages, moderate high-purine foods, and maintain a healthy weight.", "facts": {"Type": "Metabolic Arthritis", "Classic Site": "First MTP (big toe)", "Trigger": "Purines & alcohol", "Prevention": "Hydration & diet"}, "safe": ["Drink plenty of water daily", "Eat balanced low-purine meals", "Maintain a steady healthy weight"], "avoid": ["Beer and heavy alcohol", "Organ meats and sugary sodas", "Crash fasting"]}, {"id": "osteoporosis", "title": "Osteoporosis", "category": "Metabolic & NCD", "subcategory": "Musculoskeletal", "subtitle": "Reduced bone mineral density that makes bones fragile and prone to fractures.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Osteoporosis weakens bone microarchitecture silently over years, often going unnoticed until a minor fall causes a hip, wrist, or vertebral fracture.", "overview": "Imbalance between bone resorption and formation leading to decreased bone mass and structural fragility.", "causes": "Aging, post-menopausal estrogen drop, calcium and vitamin D deficiency, sedentary lifestyle, smoking, and long-term corticosteroid use.", "steps": ["Increased bone resorption", "Thinning trabecular bone", "Reduced bone density", "Fragility fracture risk"], "symptoms": "Silent until a fracture occurs; later signs include loss of height, stooped posture, and sudden back pain from vertebral compression.", "seeDoctor": "Discuss a bone density scan (DEXA) if you are older, post-menopausal, had a low-impact fracture, or take long-term steroids.", "prevention": "Ensure adequate dietary calcium and vitamin D, perform regular weight-bearing and resistance exercise, avoid smoking, and prevent home falls.", "facts": {"Type": "Bone NCD", "Screening": "DEXA scan", "Key Nutrients": "Calcium & Vit D", "Exercise": "Weight-bearing"}, "safe": ["Do regular weight-bearing/strength exercise", "Include calcium-rich foods & safe sunlight", "Keep home walkways clutter-free"], "avoid": ["Smoking and excess alcohol", "Sedentary living", "Ignoring fall hazards for seniors"]}, {"id": "osteoarthritis", "title": "Osteoarthritis", "category": "Metabolic & NCD", "subcategory": "Musculoskeletal", "subtitle": "Degenerative joint condition involving gradual breakdown of articular cartilage.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Osteoarthritis is the most common form of arthritis, commonly affecting weight-bearing joints like knees and hips as well as the hands and spine.", "overview": "Progressive articular cartilage loss with subchondral bone remodeling and mild joint inflammation.", "causes": "Aging, joint overload from excess weight, prior joint injuries, repetitive occupational stress, and genetics.", "steps": ["Cartilage wear & stress", "Chondrocyte remodeling", "Subchondral sclerosis", "Pain & stiffness"], "symptoms": "Joint pain that worsens with activity and eases with rest, brief morning stiffness (<30 min), creaking sensation, and reduced range of motion.", "seeDoctor": "See a doctor for persistent joint pain limiting daily walking, joint locking, swelling, or redness.", "prevention": "Strengthen muscles around joints (especially quadriceps for knees), maintain a healthy body weight, and stay gently active with low-impact exercise.", "facts": {"Type": "Degenerative Joint", "Morning Stiffness": "Usually <30 min", "Common Sites": "Knees, hips, hands", "Core Pillar": "Strength & weight"}, "safe": ["Practice low-impact exercise (walking, swimming)", "Strengthen supporting muscles", "Maintain healthy weight"], "avoid": ["High-impact pounding on sore joints", "Complete inactivity", "Ignoring joint injuries"]}, {"id": "obesity", "title": "Obesity & Metabolic Syndrome", "category": "Metabolic & NCD", "subcategory": "Endocrine & Metabolic", "subtitle": "Excess body fat accumulation that clusters with blood pressure, sugar, and lipid risks.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Obesity is a complex, multifactorial chronic condition rather than a simple willpower issue. Excess visceral fat releases inflammatory cytokines that drive insulin resistance and cardiovascular risk.", "overview": "Energy balance dysregulation with abnormal adipose tissue distribution and systemic low-grade inflammation.", "causes": "Ultra-processed calorie-dense diets, sedentary work, sleep deprivation, chronic stress, genetics, and certain medications.", "steps": ["Chronic energy surplus", "Visceral fat expansion", "Adipokine inflammation", "Metabolic syndrome cluster"], "symptoms": "Increased waist circumference, fatigue, joint strain, snoring/sleep apnea, and elevated BP, blood sugar, or lipids on lab tests.", "seeDoctor": "Consult a doctor for structured weight evaluation, screening for diabetes/BP/sleep apnea, and personalized nutrition guidance.", "prevention": "Focus on whole, protein- and fiber-rich foods, daily movement, 7–8 hours of quality sleep, and sustainable long-term habits.", "facts": {"Type": "Chronic NCD", "Key Measure": "Waist circumference & BMI", "Linked Risks": "DM, BP, CAD, MASLD", "Approach": "Sustainable habits"}, "safe": ["Eat whole foods high in protein & fiber", "Walk daily and lift weights", "Prioritize 7–8 hours of sleep"], "avoid": ["Liquid calories & ultra-processed snacks", "Extreme crash diets", "Chronic sleep deprivation"]}, {"id": "migraine", "title": "Migraine", "category": "Metabolic & NCD", "subcategory": "Neurological", "subtitle": "Recurrent, throbbing headaches often accompanied by light sensitivity and nausea.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Migraine is a neurological disorder involving trigeminovascular pathway activation and transient brain sensitivity, distinct from ordinary tension headaches.", "overview": "Neurovascular disorder characterized by recurrent moderate-to-severe unilateral headaches with autonomic or sensory features.", "causes": "Genetic predisposition with triggers like skipped meals, poor sleep, dehydration, stress, bright lights, or hormonal shifts.", "steps": ["Trigger & cortical spreading", "Trigeminovascular activation", "Neuropeptide (CGRP) release", "Throbbing pain & sensitivity"], "symptoms": "One-sided throbbing headache, nausea, vomiting, sensitivity to light/sound, and sometimes visual aura (flashing lights or zigzags).", "seeDoctor": "Seek urgent care for a sudden 'thunderclap' headache, fever with stiff neck, confusion, weakness, or headaches worsening rapidly.", "prevention": "Keep a headache diary to spot triggers, maintain regular sleep and meal times, stay hydrated, and manage stress consistently.", "facts": {"Type": "Neurological NCD", "Duration": "4–72 hours typical", "Key Tool": "Trigger diary", "Red Flag": "Thunderclap onset"}, "safe": ["Maintain regular sleep and meal schedules", "Stay well hydrated", "Track personal headache triggers"], "avoid": ["Skipping meals or dehydration", "Excessive overuse of OTC painkillers", "Ignoring sudden severe headaches"]}, {"id": "gerd", "title": "GERD (Acid Reflux)", "category": "Metabolic & NCD", "subcategory": "Digestive & Renal", "subtitle": "Chronic backflow of stomach acid into the esophagus causing heartburn.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Gastroesophageal Reflux Disease occurs when the lower esophageal sphincter relaxes inappropriately, allowing acidic stomach contents to irritate the esophageal lining.", "overview": "Recurrent reflux of gastric contents causing troublesome mucosal symptoms or esophagitis.", "causes": "Lower esophageal sphincter weakness, hiatal hernia, obesity, large late-night meals, smoking, alcohol, and spicy/fatty foods.", "steps": ["Sphincter relaxation", "Acid reflux into esophagus", "Mucosal irritation", "Heartburn & inflammation"], "symptoms": "Burning sensation behind the breastbone (heartburn), sour regurgitation, chronic dry cough, hoarseness, or throat clearing.", "seeDoctor": "Consult a doctor promptly for difficulty swallowing, pain on swallowing, unexplained weight loss, vomiting blood, or black stools.", "prevention": "Eat smaller meals, avoid lying down within 2–3 hours of eating, elevate the head of the bed if nocturnal, and avoid smoking.", "facts": {"Type": "Digestive NCD", "Key Trigger": "Late heavy meals", "Alarm Sign": "Difficulty swallowing", "Habit": "Wait 2–3h before bed"}, "safe": ["Eat smaller, lighter dinners", "Stay upright 2–3 hours after meals", "Maintain a healthy weight"], "avoid": ["Lying flat right after eating", "Smoking and excess caffeine/alcohol", "Large greasy late-night meals"]}, {"id": "peptic-ulcer", "title": "Peptic Ulcer Disease", "category": "Metabolic & NCD", "subcategory": "Digestive & Renal", "subtitle": "Open sores in the lining of the stomach or upper small intestine (duodenum).", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Peptic ulcers form when protective mucosal defenses break down against stomach acid and pepsin, most commonly due to H. pylori infection or frequent NSAID painkiller use.", "overview": "Mucosal defect penetrating through the muscularis mucosae of the stomach or duodenum.", "causes": "Helicobacter pylori infection, frequent NSAIDs (like ibuprofen or aspirin), smoking, excess alcohol, and severe physiological stress.", "steps": ["Mucosal barrier weakened", "Acid & pepsin erosion", "Ulcer crater forms", "Epigastric pain / bleed risk"], "symptoms": "Burning upper abdominal pain (often related to meals), bloating, nausea, early fullness, and burping.", "seeDoctor": "Seek emergency care for vomiting blood or coffee-ground material, black tarry stools, sudden severe abdominal pain, or fainting.", "prevention": "Avoid unnecessary chronic NSAID use, practice clean food/water hygiene to lower H. pylori exposure, and avoid smoking and excess alcohol.", "facts": {"Type": "Digestive Condition", "Top Causes": "H. pylori & NSAIDs", "Alarm Sign": "Black tarry stools", "Key Avoid": "Unsupervised NSAIDs"}, "safe": ["Use painkillers only as directed", "Eat regular balanced meals", "Seek testing for persistent upper belly pain"], "avoid": ["Routine empty-stomach NSAIDs", "Smoking and heavy alcohol", "Ignoring black stools or severe pain"]}, {"id": "cataract", "title": "Cataract", "category": "Metabolic & NCD", "subcategory": "Sensory & Aging", "subtitle": "Progressive clouding of the eye's natural lens leading to blurry vision.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Cataracts are a leading cause of reversible visual impairment worldwide, typically developing slowly with age as lens proteins clump together and scatter light.", "overview": "Opacification of the crystalline lens causing progressive painless loss of visual clarity.", "causes": "Aging, diabetes, prolonged UV sunlight exposure, smoking, long-term corticosteroid use, and ocular trauma.", "steps": ["Oxidative stress in lens", "Protein aggregation", "Lens clouding", "Glare & blurred vision"], "symptoms": "Cloudy or foggy vision, increased glare around lights at night, faded colors, and frequent changes in eyeglass prescription.", "seeDoctor": "Schedule an eye exam if blurry vision or glare interferes with reading, walking, or night driving.", "prevention": "Wear UV-blocking sunglasses outdoors, manage blood sugar well, avoid smoking, and eat antioxidant-rich fruits and vegetables.", "facts": {"Type": "Age-related Eye NCD", "Reversible": "Yes (surgery)", "Key Protection": "UV sunglasses", "Risk Factor": "Aging & diabetes"}, "safe": ["Wear UV-protective sunglasses", "Control diabetes and avoid smoking", "Get regular eye checkups after 40"], "avoid": ["Staring directly at bright sunlight", "Unprescribed steroid eye drops", "Delaying eye exams when vision fades"]}, {"id": "dengue", "title": "Dengue Fever", "category": "Infectious Disease", "subcategory": "Vector-Borne", "subtitle": "A mosquito-borne viral infection where early recognition and vector control are key.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Dengue is transmitted by daytime-biting Aedes aegypti mosquitoes that breed in clean stagnant domestic water. Most cases recover smoothly, but monitoring for warning signs prevents severe complications.", "overview": "Acute arboviral illness capable of causing immune-mediated plasma leakage during secondary heterologous infection.", "causes": "Dengue virus (DENV 1–4) transmitted by infected Aedes aegypti and Aedes albopictus mosquitoes.", "steps": ["Infected mosquito bite", "Viral replication in monocytes", "Cytokine release & fever", "Recovery or plasma leakage"], "symptoms": "High fever, severe headache, pain behind the eyes, joint and muscle pain, nausea, and skin rash.", "seeDoctor": "Seek urgent care for severe abdominal pain, persistent vomiting, bleeding gums/nose, blood in vomit/stool, or extreme drowsiness.", "prevention": "Eliminate stagnant water in coolers, pots, tires, and containers weekly; use repellents, window screens, and full-sleeve clothing during the day.", "facts": {"Type": "Viral / Vector-borne", "Vector": "Aedes aegypti", "Biting Peak": "Daytime", "Key Avoid": "NSAIDs / Aspirin"}, "safe": ["Empty stagnant water weekly", "Use approved repellents & screens", "Hydrate well and monitor warning signs"], "avoid": ["Open water containers at home", "Self-medicating with ibuprofen/aspirin", "Ignoring persistent vomiting or pain"]}, {"id": "malaria", "title": "Malaria", "category": "Infectious Disease", "subcategory": "Vector-Borne", "subtitle": "A parasitic infection transmitted by Anopheles mosquitoes causing cyclical fever.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Malaria is caused by Plasmodium parasites spread by female Anopheles mosquitoes that bite mainly from dusk to dawn. Prompt blood testing and prevention are central to control.", "overview": "Protozoan infection involving hepatic multiplication followed by cyclical erythrocytic rupture.", "causes": "Bite of an infected female Anopheles mosquito transmitting Plasmodium vivax, falciparum, or other species.", "steps": ["Anopheles bite", "Liver stage multiplication", "RBC invasion & rupture", "Cyclical fever & anemia"], "symptoms": "Shaking chills, high fever spikes, profuse sweating, headache, fatigue, nausea, and body aches.", "seeDoctor": "Get a blood test promptly for any unexplained fever in or after visiting a malaria-endemic area, especially with chills or confusion.", "prevention": "Sleep under insecticide-treated bed nets (ITNs), use repellents at dusk/night, eliminate outdoor puddles, and follow travel prophylaxis if advised.", "facts": {"Type": "Parasitic", "Vector": "Female Anopheles", "Biting Peak": "Dusk to dawn", "Prevention": "ITN bed nets"}, "safe": ["Sleep under treated bed nets", "Use repellents in the evening", "Test early for any chills/fever"], "avoid": ["Unprotected sleep in endemic areas", "Waterlogging near homes", "Delaying diagnostic testing"]}, {"id": "chikungunya", "title": "Chikungunya", "category": "Infectious Disease", "subcategory": "Vector-Borne", "subtitle": "A mosquito-borne viral illness known for abrupt fever and severe joint pain.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Spread by the same Aedes mosquitoes as dengue, chikungunya causes high fever accompanied by debilitating, often symmetrical pain in small and large joints.", "overview": "Alphavirus infection causing acute systemic illness and prolonged inflammatory arthralgia.", "causes": "Chikungunya virus (CHIKV) transmitted by daytime-biting Aedes aegypti and Aedes albopictus mosquitoes.", "steps": ["Aedes mosquito bite", "Viral viremia", "Joint synovial inflammation", "Fever & arthralgia"], "symptoms": "Sudden high fever, severe joint pain (hands, wrists, ankles, knees), muscle pain, headache, and skin rash.", "seeDoctor": "Seek evaluation to confirm diagnosis and rule out dengue, especially if fever is severe or joint pain prevents movement.", "prevention": "Prevent Aedes breeding around homes, wear protective clothing during the day, and use window screens and repellents.", "facts": {"Type": "Viral / Vector-borne", "Vector": "Aedes mosquitoes", "Hallmark": "Severe joint pain", "Prevention": "Vector control"}, "safe": ["Remove stagnant water sources", "Rest and maintain hydration", "Use mosquito screens & repellents"], "avoid": ["Taking aspirin before dengue is ruled out", "Ignoring persistent high fever", "Allowing daytime mosquito bites"]}, {"id": "japanese-encephalitis", "title": "Japanese Encephalitis (JE)", "category": "Infectious Disease", "subcategory": "Vector-Borne", "subtitle": "A vaccine-preventable viral brain infection spread by Culex mosquitoes.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Japanese Encephalitis is a flaviviral disease endemic to parts of Asia, particularly rural rice-growing regions. While most infections are mild, clinical encephalitis can be severe.", "overview": "Culex-borne arboviral infection causing acute inflammation of the brain parenchyma.", "causes": "JE virus transmitted by Culex mosquitoes (which breed in flooded rice fields and pools), with wading birds and pigs as amplifying hosts.", "steps": ["Culex mosquito bite", "Viremia & CNS entry", "Brain inflammation", "Fever & neurological signs"], "symptoms": "Most infections are asymptomatic; severe cases present with high fever, headache, neck stiffness, confusion, seizures, and coma.", "seeDoctor": "Seek emergency care immediately for high fever accompanied by confusion, stiff neck, seizures, or unusual drowsiness.", "prevention": "Vaccination in endemic regions is the single most effective preventive measure, combined with bed nets and dusk-to-dawn mosquito protection.", "facts": {"Type": "Viral / Vector-borne", "Vector": "Culex mosquitoes", "Vaccine": "Available & key", "Peak": "Monsoon / rural"}, "safe": ["Follow recommended JE vaccination", "Use bed nets and evening repellents", "Clear stagnant outdoor pools"], "avoid": ["Unprotected evening outdoor exposure", "Delaying care for seizures/confusion", "Skipping routine immunization"]}, {"id": "tuberculosis", "title": "Tuberculosis (TB)", "category": "Infectious Disease", "subcategory": "Airborne & Droplet", "subtitle": "An airborne bacterial infection relying on early screening, ventilation, and prevention.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Caused by Mycobacterium tuberculosis, TB primarily affects the lungs but can involve any organ. Early diagnosis and completing preventive/curative regimens stops community spread.", "overview": "Chronic granulomatous bacterial infection spread via airborne droplet nuclei.", "causes": "Inhalation of infectious droplets from an active pulmonary TB patient, especially in crowded, poorly ventilated indoor spaces.", "steps": ["Droplet inhalation", "Alveolar macrophage uptake", "Granuloma formation", "Latent or active TB"], "symptoms": "Cough lasting 2 weeks or more, low-grade evening fever, night sweats, loss of appetite, and unexplained weight loss.", "seeDoctor": "Get evaluated promptly for any cough lasting over 2 weeks, coughing up blood, night sweats, or close contact with an active TB case.", "prevention": "Good cross-ventilation, sunlight, cough etiquette, BCG vaccination in infancy for severe pediatric forms, and contact screening.", "facts": {"Type": "Bacterial", "Spread": "Airborne nuclei", "Vaccine": "BCG (children)", "Program": "NTEP / WHO"}, "safe": ["Ensure good indoor ventilation", "Cover mouth when coughing", "Screen household contacts early"], "avoid": ["Ignoring a 2+ week cough", "Crowded unventilated rooms", "Stopping prescribed TB care early"]}, {"id": "covid-19", "title": "COVID-19", "category": "Infectious Disease", "subcategory": "Airborne & Droplet", "subtitle": "A respiratory viral illness caused by SARS-CoV-2 with variable severity.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "COVID-19 spreads via respiratory aerosols and droplets. Most mild cases resolve at home, while older adults and people with chronic illnesses carry higher risk of severe disease.", "overview": "Acute viral respiratory infection that can trigger systemic inflammation in vulnerable hosts.", "causes": "SARS-CoV-2 coronavirus transmitted through close contact, talking, coughing, or poorly ventilated indoor air.", "steps": ["Aerosol inhalation", "ACE2 receptor entry", "Immune cytokine response", "Respiratory/systemic illness"], "symptoms": "Fever, cough, sore throat, fatigue, body aches, congestion, headache, and occasionally shortness of breath or loss of smell.", "seeDoctor": "Seek urgent care for trouble breathing, persistent chest pressure, confusion, bluish lips, or falling oxygen saturation.", "prevention": "Good indoor ventilation, hand hygiene, wearing masks in crowded spaces when sick, and staying up to date with recommended vaccinations.", "facts": {"Type": "Viral", "Spread": "Aerosols / Droplets", "High Risk": "Elderly & NCDs", "Prevention": "Ventilation & hygiene"}, "safe": ["Improve indoor airflow", "Isolate when febrile/symptomatic", "Wash hands frequently"], "avoid": ["Visiting high-risk elders while sick", "Antibiotics for viral symptoms", "Ignoring breathlessness"]}, {"id": "measles", "title": "Measles", "category": "Infectious Disease", "subcategory": "Airborne & Droplet", "subtitle": "A highly contagious vaccine-preventable viral illness causing fever and rash.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Measles is one of the most contagious human viruses. It can cause serious complications like pneumonia and ear infections, particularly in young children.", "overview": "Paramyxovirus infection spread via airborne droplets with classic maculopapular rash and Koplik spots.", "causes": "Measles virus spread through coughing, sneezing, and lingering airborne droplets in enclosed rooms.", "steps": ["Airborne exposure", "Respiratory & lymphoid spread", "Fever, cough, coryza", "Descending skin rash"], "symptoms": "High fever, cough, runny nose, red watery eyes (conjunctivitis), white spots inside the mouth, and a rash starting at the hairline.", "seeDoctor": "Call ahead before visiting a clinic if measles is suspected; seek urgent care for fast breathing, ear pain, lethargy, or seizures.", "prevention": "Two doses of the MMR/MR vaccine provide strong, long-lasting protection and prevent community outbreaks.", "facts": {"Type": "Viral / Airborne", "Contagious": "Extremely high", "Vaccine": "MR / MMR (2 doses)", "Hallmark": "Rash + 3 Cs"}, "safe": ["Follow routine MR/MMR vaccination", "Isolate suspected cases early", "Ensure good hydration & nutrition"], "avoid": ["Skipping childhood vaccines", "Sending sick children to school", "Crowded waiting rooms without warning"]}, {"id": "chickenpox", "title": "Chickenpox (Varicella)", "category": "Infectious Disease", "subcategory": "Airborne & Droplet", "subtitle": "A contagious viral infection causing an itchy, blister-like rash across the body.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Chickenpox is usually mild in healthy children but can be more severe in adults, pregnant individuals, and people with weakened immunity.", "overview": "Varicella-zoster virus primary infection producing vesicular rash lesions in different stages simultaneously.", "causes": "Direct contact with blister fluid or inhalation of airborne droplets from an infected person.", "steps": ["Respiratory/skin entry", "Viremic spread", "Vesicular skin eruption", "Latency in nerve ganglia"], "symptoms": "Fever, fatigue, and itchy fluid-filled blisters that appear in crops and crust over within days.", "seeDoctor": "Consult a doctor for adults, pregnant individuals, infants, or signs of skin infection, breathing trouble, or confusion.", "prevention": "Varicella vaccination greatly lowers infection risk and prevents severe disease; keep infected people isolated until all blisters crust over.", "facts": {"Type": "Viral", "Spread": "Airborne / Contact", "Isolation": "Until all crusted", "Vaccine": "Varicella vaccine"}, "safe": ["Keep fingernails trimmed to avoid scratching", "Isolate until every lesion crusts", "Stay hydrated and cool"], "avoid": ["Giving aspirin to children (Reye's risk)", "Scratching open blisters", "Contact with pregnant/weakened hosts"]}, {"id": "typhoid", "title": "Typhoid Fever", "category": "Infectious Disease", "subcategory": "Water & Food-Borne", "subtitle": "A systemic bacterial infection spread through contaminated food and drinking water.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Enteric fever caused by Salmonella Typhi remains common where safe water and sanitation are limited. Hygiene, safe water, and vaccination are the cornerstones of prevention.", "overview": "Systemic bacterial infection invading intestinal lymphoid tissue (Peyer's patches) via the feco-oral route.", "causes": "Ingestion of food, water, or ice contaminated by feces or urine of an infected person or carrier.", "steps": ["Feco-oral ingestion", "Peyer's patch invasion", "Macrophage dissemination", "Sustained stepwise fever"], "symptoms": "Gradually rising sustained fever, headache, weakness, abdominal discomfort, loss of appetite, and constipation or diarrhea.", "seeDoctor": "See a doctor for fever lasting more than 3–4 days, severe belly pain, vomiting, or persistent weakness.", "prevention": "Drink boiled or properly filtered water, wash hands with soap before eating and after toilet use, eat freshly cooked hot food, and consider typhoid vaccination.", "facts": {"Type": "Bacterial", "Spread": "Food & Water", "Key Habit": "Hand hygiene", "Vaccine": "Available"}, "safe": ["Drink safe boiled/filtered water", "Wash hands with soap regularly", "Eat freshly cooked hot meals"], "avoid": ["Raw unpeeled food & questionable ice", "Uncovered street food", "Delaying testing for multi-day fever"]}, {"id": "cholera", "title": "Cholera", "category": "Infectious Disease", "subcategory": "Water & Food-Borne", "subtitle": "An acute diarrheal illness causing rapid dehydration if fluids are not replaced.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Cholera spreads rapidly through contaminated water supplies, especially during floods or poor sanitation. Rapid oral rehydration saves lives.", "overview": "Vibrio cholerae toxin-mediated secretory diarrhea causing severe isotonic fluid loss.", "causes": "Drinking water or eating food contaminated with Vibrio cholerae bacteria.", "steps": ["Ingestion of bacteria", "Colonization of small gut", "Cholera toxin secretion", "Rapid watery diarrhea"], "symptoms": "Sudden, profuse, painless watery diarrhea ('rice-water stools'), vomiting, muscle cramps, and rapid dehydration.", "seeDoctor": "Seek immediate care for severe watery diarrhea, inability to keep fluids down, sunken eyes, dry mouth, or minimal urine.", "prevention": "Safe treated drinking water, proper sanitation and sewage disposal, thorough handwashing, and oral cholera vaccine in outbreak settings.", "facts": {"Type": "Bacterial", "Spread": "Waterborne", "Top Risk": "Rapid dehydration", "First Step": "ORS rehydration"}, "safe": ["Start ORS immediately if diarrhea starts", "Boil or chlorinate drinking water", "Practice strict hand hygiene"], "avoid": ["Untreated water during outbreaks", "Delaying fluid replacement", "Open defecation near water sources"]}, {"id": "hepatitis-a", "title": "Hepatitis A", "category": "Infectious Disease", "subcategory": "Water & Food-Borne", "subtitle": "A viral liver infection spread by contaminated food or water causing jaundice.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Hepatitis A causes acute inflammation of the liver. Unlike Hepatitis B and C, it does not become chronic and most people recover fully with supportive rest.", "overview": "Feco-oral picornavirus infection causing acute hepatocellular inflammation.", "causes": "Consumption of food, water, or ice contaminated by feces of an infected person.", "steps": ["Feco-oral ingestion", "Hepatic replication", "Immune liver inflammation", "Jaundice & recovery"], "symptoms": "Fatigue, nausea, loss of appetite, dark urine, yellowing of eyes/skin (jaundice), pale stools, and right upper abdominal discomfort.", "seeDoctor": "Consult a doctor for yellowing of eyes, dark urine, persistent vomiting, confusion, or severe abdominal pain.", "prevention": "Clean drinking water, safe food handling, thorough handwashing, and Hepatitis A vaccination.", "facts": {"Type": "Viral (Acute)", "Spread": "Food & Water", "Chronic": "No", "Vaccine": "Available"}, "safe": ["Wash hands before handling food", "Drink safe boiled/filtered water", "Rest and avoid alcohol during recovery"], "avoid": ["Unprescribed herbal remedies", "Alcohol during illness", "Raw shellfish from unsafe waters"]}, {"id": "hepatitis-b", "title": "Hepatitis B", "category": "Infectious Disease", "subcategory": "Bloodborne & Zoonotic", "subtitle": "A viral liver infection transmitted through blood and body fluids; preventable by vaccine.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Hepatitis B can cause both acute and chronic liver infection. Chronic infection raises long-term risk of cirrhosis and liver cancer, making vaccination vital.", "overview": "Hepadnavirus infection transmitted parenterally, sexually, or perinatally from mother to newborn.", "causes": "Unsterile needles/sharps, unsafe blood transfusions, unprotected sexual contact, or mother-to-child transmission at birth.", "steps": ["Blood/fluid exposure", "Hepatocyte entry", "Acute or chronic phase", "Fibrosis/cirrhosis risk"], "symptoms": "Often silent in chronic stages; acute symptoms include fatigue, jaundice, dark urine, nausea, and joint aches.", "seeDoctor": "Get screened if you have risk exposure, before pregnancy, or if you notice jaundice or unexplained chronic fatigue.", "prevention": "Universal Hepatitis B vaccination (including birth dose), single-use sterile needles, screened blood transfusions, and safe practices.", "facts": {"Type": "Viral (Acute/Chronic)", "Spread": "Blood / Fluids", "Vaccine": "Highly effective", "Long-term": "Cirrhosis / HCC risk"}, "safe": ["Complete the Hepatitis B vaccine series", "Insist on sterile single-use needles", "Screen pregnant mothers early"], "avoid": ["Sharing razors, toothbrushes, or needles", "Unsterile tattooing/piercing", "Delaying screening after exposure"]}, {"id": "hepatitis-c", "title": "Hepatitis C", "category": "Infectious Disease", "subcategory": "Bloodborne & Zoonotic", "subtitle": "A bloodborne viral liver infection that is often silent for years before causing damage.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Hepatitis C frequently becomes chronic without early symptoms, but modern screening and safe blood/injection practices dramatically reduce transmission.", "overview": "Flavivirus infection spread via blood-to-blood contact causing chronic hepatic inflammation.", "causes": "Shared needles or syringes, unsterile medical/dental equipment, unscreened blood transfusions, or unsafe tattooing.", "steps": ["Bloodborne exposure", "Persistent viral infection", "Slow hepatic fibrosis", "Cirrhosis risk over decades"], "symptoms": "Usually asymptomatic for years; later symptoms include fatigue, jaundice, abdominal swelling, or easy bruising.", "seeDoctor": "Seek a simple blood test if you ever received unsafe injections, unscreened transfusions, or have persistently abnormal liver enzymes.", "prevention": "No vaccine exists yet; prevention depends on safe injection practices, screened blood supplies, and never sharing personal sharps.", "facts": {"Type": "Viral (Bloodborne)", "Vaccine": "None currently", "Chronic Rate": "High", "Screening": "Anti-HCV test"}, "safe": ["Use only sterile medical/dental gear", "Screen blood supply safely", "Test if you have past risk factors"], "avoid": ["Sharing needles or razors", "Unregulated tattooing/piercing", "Heavy alcohol use"]}, {"id": "hiv-aids", "title": "HIV / AIDS", "category": "Infectious Disease", "subcategory": "Bloodborne & Zoonotic", "subtitle": "A viral infection targeting CD4 immune cells, preventable through safe practices.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Human Immunodeficiency Virus weakens the immune system gradually. Early testing and modern antiretroviral therapy allow people with HIV to live long, healthy lives.", "overview": "Retroviral infection progressively depleting CD4+ T lymphocytes, increasing opportunistic infection risk if untreated.", "causes": "Unprotected sexual contact, sharing contaminated needles, unscreened blood transfusions, or mother-to-child transmission.", "steps": ["Viral entry & integration", "CD4 T-cell depletion", "Clinical latency", "Opportunistic infections if untreated"], "symptoms": "Early flu-like illness followed by years with few symptoms; later signs include chronic weight loss, persistent fever, and recurrent infections.", "seeDoctor": "Seek confidential testing after any potential exposure (PEP is time-sensitive within 72 hours) or for unexplained prolonged fever/weight loss.", "prevention": "Consistent barrier protection, sterile needles, screened blood products, PrEP for higher-risk groups, and routine prenatal screening.", "facts": {"Type": "Retroviral", "Spread": "Blood / Fluids", "Target": "CD4+ T cells", "Urgent": "PEP within 72h"}, "safe": ["Practice safe protected contact", "Use confidential testing services", "Ensure sterile medical equipment"], "avoid": ["Sharing needles or sharps", "Delaying testing after exposure", "Stigma preventing early care"]}, {"id": "rabies", "title": "Rabies", "category": "Infectious Disease", "subcategory": "Bloodborne & Zoonotic", "subtitle": "A nearly always fatal viral brain infection that is 100% preventable after a bite.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Rabies is transmitted through saliva of infected animals, most commonly dogs. Immediate wound washing and post-exposure vaccination save lives before symptoms start.", "overview": "Lyssavirus infection migrating along peripheral nerves to the central nervous system.", "causes": "Bite, scratch, or lick on broken skin/mucosa from an infected dog, cat, bat, or wild mammal.", "steps": ["Animal bite/scratch", "Local muscle replication", "Retrograde nerve travel", "Fatal encephalitis if unprevented"], "symptoms": "Early tingling at the bite site, fever, agitation, hydrophobia (fear of water), confusion, paralysis, and coma.", "seeDoctor": "Treat EVERY animal bite or scratch as urgent: wash immediately for 15 minutes with soap and running water, then get rabies vaccination immediately.", "prevention": "Wash wounds thoroughly for 15 minutes with soap and water, avoid applying chili/oil/herbs, seek immediate PEP vaccine, and vaccinate pets.", "facts": {"Type": "Viral (Zoonotic)", "First Aid": "Wash 15 min w/ soap", "Preventable": "Yes via PEP", "Source": "Mostly dog bites"}, "safe": ["Wash bite 15 min under running water + soap", "Get rabies PEP vaccine promptly", "Vaccinate household pets regularly"], "avoid": ["Applying oil, turmeric, or chili to wounds", "Waiting to watch the animal first", "Ignoring minor scratches"]}, {"id": "tetanus", "title": "Tetanus", "category": "Infectious Disease", "subcategory": "Bloodborne & Zoonotic", "subtitle": "A serious bacterial toxin disease from contaminated wounds, prevented by vaccination.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Tetanus is caused by Clostridium tetani spores found in soil, dust, and manure. It is not spread person to person and is effectively prevented by routine booster shots.", "overview": "Neurotoxin-mediated (tetanospasmin) blockade of inhibitory neurotransmitters causing severe muscle spasms.", "causes": "Deep puncture wounds, cuts, burns, or unsterile deliveries contaminated with soil or rusted/dirty objects.", "steps": ["Spore enters deep wound", "Anaerobic germination", "Tetanospasmin blocks GABA", "Severe muscle spasms"], "symptoms": "Jaw stiffness ('lockjaw'), neck stiffness, difficulty swallowing, painful generalized muscle spasms, and sweating.", "seeDoctor": "Seek prompt evaluation for any deep, dirty, or puncture wound—especially if your last tetanus booster was over 5–10 years ago.", "prevention": "Keep tetanus vaccination up to date (childhood series + adult boosters every 10 years) and clean all wounds promptly.", "facts": {"Type": "Bacterial Toxin", "Spread": "Not person-to-person", "Key Sign": "Lockjaw", "Vaccine": "TT / Td / Tdap"}, "safe": ["Clean cuts promptly with clean water", "Keep tetanus boosters current", "Seek care for deep dirty wounds"], "avoid": ["Leaving soil-contaminated wounds unwashed", "Skipping adult boosters", "Applying dirt/dung to cuts"]}, {"id": "leptospirosis", "title": "Leptospirosis", "category": "Infectious Disease", "subcategory": "Water & Food-Borne", "subtitle": "A bacterial infection linked to floodwater or soil contaminated by animal urine.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Leptospirosis spikes during heavy rains and flooding when people wade through water contaminated by rodent or livestock urine.", "overview": "Spirochete (Leptospira) infection entering via abraded skin or mucous membranes.", "causes": "Contact with floodwater, mud, or water contaminated with urine of infected rodents, dogs, or farm animals.", "steps": ["Skin/mucosa contact", "Bloodstream spread", "Liver & kidney injury", "Fever, jaundice (Weil's)"], "symptoms": "High fever, severe calf muscle pain, red eyes (conjunctival suffusion), headache, chills, and in severe cases jaundice.", "seeDoctor": "See a doctor quickly for fever with calf pain or red eyes after wading through floodwater or muddy fields.", "prevention": "Wear protective boots and gloves in floodwater or agricultural fields, cover skin cuts with waterproof dressings, and control rodents.", "facts": {"Type": "Bacterial (Zoonotic)", "Peak": "Monsoon / Floods", "Hallmark": "Calf pain + red eyes", "Entry": "Broken skin / mucosa"}, "safe": ["Wear boots in floodwater or mud", "Cover cuts with waterproof bandages", "Wash thoroughly after wet field work"], "avoid": ["Walking barefoot in floodwater", "Swimming in stagnant dirty pools", "Ignoring fever after flooding"]}, {"id": "diarrheal-gastroenteritis", "title": "Acute Gastroenteritis", "category": "Infectious Disease", "subcategory": "Water & Food-Borne", "subtitle": "Sudden stomach and intestinal infection causing vomiting and watery diarrhea.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Commonly called 'stomach flu,' acute gastroenteritis is most often viral (rotavirus, norovirus) or bacterial, and dehydration is the main risk—especially in children and seniors.", "overview": "Acute infectious inflammation of the gastric and intestinal mucosa.", "causes": "Contaminated food/water or person-to-person contact with viruses (rotavirus, norovirus) or bacteria.", "steps": ["Oral pathogen entry", "Mucosal irritation", "Fluid & salt loss", "Dehydration risk"], "symptoms": "Watery diarrhea, nausea, vomiting, abdominal cramps, and low-grade fever.", "seeDoctor": "Seek urgent care for blood in stool, high fever, persistent vomiting, reduced urination, or lethargy in young children.", "prevention": "Handwashing with soap, safe drinking water, proper food storage, and rotavirus vaccination for infants.", "facts": {"Type": "Viral / Bacterial", "First Aid": "ORS + Zinc (kids)", "Top Risk": "Dehydration", "Prevention": "Hand hygiene"}, "safe": ["Sip ORS frequently in small amounts", "Wash hands after toilet & before meals", "Continue light nutritious eating"], "avoid": ["Routine antibiotics for watery viral illness", "Sugary sodas for rehydration", "Leaving cooked food unrefrigerated"]}, {"id": "influenza", "title": "Influenza (Flu)", "category": "Infectious Disease", "subcategory": "Airborne & Droplet", "subtitle": "A contagious seasonal viral illness with sudden fever, cough, and body aches.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Unlike the mild common cold, influenza starts abruptly with systemic symptoms and can lead to pneumonia in older adults, pregnant women, and people with chronic diseases.", "overview": "Orthomyxovirus infection of the respiratory tract causing seasonal epidemics.", "causes": "Influenza A and B viruses spread via respiratory droplets and contaminated surfaces.", "steps": ["Droplet inhalation", "Airway epithelial infection", "Cytokine surge", "Sudden fever & myalgia"], "symptoms": "Sudden high fever, chills, severe muscle aches, headache, dry cough, sore throat, and exhaustion.", "seeDoctor": "Seek care promptly if you are high-risk or develop difficulty breathing, chest pain, persistent high fever, or confusion.", "prevention": "Annual influenza vaccination (especially for high-risk groups), hand hygiene, masking when symptomatic, and covering coughs.", "facts": {"Type": "Viral", "Onset": "Abrupt", "Vaccine": "Annual recommended", "Antibiotics": "Not effective"}, "safe": ["Rest and maintain good hydration", "Practice cough etiquette & handwashing", "Consider annual flu vaccine"], "avoid": ["Taking antibiotics for uncomplicated flu", "Going to work/school with high fever", "Close contact with fragile elders"]}, {"id": "conjunctivitis", "title": "Conjunctivitis (Pink Eye)", "category": "Infectious Disease", "subcategory": "Airborne & Droplet", "subtitle": "Inflammation of the thin clear membrane covering the white of the eye.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Infectious conjunctivitis is commonly viral or bacterial and spreads rapidly in households, hostels, and schools through shared towels or touching eyes.", "overview": "Acute inflammation of the bulbar and palpebral conjunctiva.", "causes": "Adenoviruses, bacteria, or allergens transmitted by hands, towels, or respiratory droplets.", "steps": ["Eye contact with pathogen", "Conjunctival vessel dilation", "Watering or discharge", "Rapid spread via hands"], "symptoms": "Redness in one or both eyes, gritty sensation, itching, tearing, or sticky morning discharge.", "seeDoctor": "Consult an eye doctor for eye pain, light sensitivity, blurred vision, thick yellow-green discharge, or symptoms in a newborn.", "prevention": "Avoid touching or rubbing eyes, wash hands often, never share towels, pillowcases, or eye makeup, and wash hands after touching eyes.", "facts": {"Type": "Viral / Bacterial / Allergic", "Spread": "Hands & towels", "Alarm Sign": "Pain / blurry vision", "Habit": "No eye rubbing"}, "safe": ["Wash hands frequently with soap", "Use separate clean towels", "Use clean tissues to wipe discharge"], "avoid": ["Self-medicating with steroid eye drops", "Sharing towels or pillowcases", "Wearing contact lenses while red"]}, {"id": "copd", "title": "COPD", "category": "Respiratory", "subcategory": "Airway Diseases", "subtitle": "Chronic airway inflammation largely preventable by reducing smoke and dust exposure.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Chronic Obstructive Pulmonary Disease combines small airway disease (chronic bronchitis) and alveolar destruction (emphysema), causing progressive airflow limitation.", "overview": "Persistent, not fully reversible airflow limitation driven by chronic irritant exposure.", "causes": "Tobacco smoking, indoor biomass fuel smoke, air pollution, and occupational dust/chemical fumes.", "steps": ["Irritant inhalation", "Protease-antiprotease imbalance", "Airway remodeling", "Progressive breathlessness"], "symptoms": "Chronic cough, sputum production, wheezing, and gradually worsening shortness of breath on exertion.", "seeDoctor": "See a physician for a chronic smoker's cough, increasing breathlessness, or urgent worsening with fever and discolored sputum.", "prevention": "Stop smoking, reduce indoor biomass smoke with clean cooking fuels/ventilation, and wear masks in dusty workplaces.", "facts": {"Type": "Chronic Airway", "Onset": "Gradual", "Guideline": "GOLD", "Top Action": "Quit smoke exposure"}, "safe": ["Quit smoking & avoid smoke", "Use clean cooking fuels & ventilation", "Stay active as tolerated"], "avoid": ["Tobacco or biomass fuel smoke", "Dusty workplaces without masks", "Ignoring progressive breathlessness"]}, {"id": "asthma", "title": "Bronchial Asthma", "category": "Respiratory", "subcategory": "Airway Diseases", "subtitle": "A chronic inflammatory airway disorder causing reversible narrowing and wheezing.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Asthma causes airways to swell, tighten, and produce extra mucus in response to everyday triggers. With trigger control and proper care, most people stay active.", "overview": "Chronic airway hyperresponsiveness with episodic reversible bronchoconstriction.", "causes": "Genetics paired with triggers like dust mites, pollen, smoke, strong fumes, cold air, or viral infections.", "steps": ["Trigger exposure", "Mast cell & eosinophil activation", "Smooth muscle constriction", "Wheezing & tightness"], "symptoms": "Episodic wheezing, chest tightness, shortness of breath, and coughing (often worse at night or early morning).", "seeDoctor": "Seek urgent care for trouble speaking in full sentences, bluish lips, or severe breathlessness not relieved by usual care.", "prevention": "Identify and reduce indoor dust/smoke triggers, keep bedding clean, maintain clean indoor air, and follow a written action plan.", "facts": {"Type": "Chronic / Reversible", "Pattern": "Episodic", "Key Habit": "Trigger avoidance", "Worse At": "Night / dawn"}, "safe": ["Keep bedrooms dust- and smoke-free", "Track personal triggers", "Follow scheduled respiratory reviews"], "avoid": ["Smoke and harsh chemical sprays", "Ignoring nighttime coughing", "Stopping preventive plan suddenly"]}, {"id": "allergic-rhinitis", "title": "Allergic Rhinitis", "category": "Respiratory", "subcategory": "Upper Respiratory", "subtitle": "Allergen-triggered inflammation of the nasal lining causing sneezing and congestion.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Allergic rhinitis is an IgE-mediated reaction to airborne allergens such as dust mites, pollen, mold, or pet dander. It commonly coexists with asthma.", "overview": "Chronic or seasonal allergic inflammation of the nasal mucosa.", "causes": "Exposure to house dust mites, seasonal pollen, fungal spores, or animal dander in genetically predisposed individuals.", "steps": ["Allergen sensitization", "IgE cross-linking on mast cells", "Histamine release", "Sneezing & nasal block"], "symptoms": "Fits of sneezing, clear watery runny nose, nasal congestion, itchy eyes/nose/throat, and post-nasal drip.", "seeDoctor": "Consult a doctor if symptoms disrupt sleep/work daily, cause frequent sinus infections, or come with wheezing.", "prevention": "Reduce dust mite exposure (wash bedding hot, reduce heavy curtains), keep windows closed during high-pollen times, and avoid smoke.", "facts": {"Type": "Allergic Upper Airway", "Spread": "Not contagious", "Link": "Often with asthma", "Key Step": "Allergen control"}, "safe": ["Wash bedding regularly in warm water", "Use saline nasal rinses for relief", "Keep living spaces well-dusted"], "avoid": ["Strong perfumes, incense, and smoke", "Overusing topical decongestant sprays", "Letting mold accumulate indoors"]}, {"id": "sinusitis", "title": "Sinusitis (Rhinosinusitis)", "category": "Respiratory", "subcategory": "Upper Respiratory", "subtitle": "Inflammation or infection of the air-filled sinus cavities around the nose and eyes.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Sinusitis often follows a common cold or allergic flare when swollen nasal passages block sinus drainage, leading to pressure and congestion.", "overview": "Mucosal inflammation of the paranasal sinuses impairing mucociliary clearance.", "causes": "Viral upper respiratory infections, allergic rhinitis, deviated septum, nasal polyps, or secondary bacterial infection.", "steps": ["Ostial blockage", "Mucus stasis", "Mucosal inflammation", "Facial pressure & pain"], "symptoms": "Facial pressure or pain (forehead/cheeks), blocked nose, thick nasal discharge, reduced smell, and post-nasal drip.", "seeDoctor": "See a doctor for symptoms lasting over 10 days, high fever, severe facial swelling, eye pain, or vision changes.", "prevention": "Manage nasal allergies, practice hand hygiene to reduce colds, stay hydrated, and avoid cigarette smoke.", "facts": {"Type": "Upper Respiratory", "Most Common": "Viral", "Check": "Over 10 days -> see MD", "Support": "Steam & hydration"}, "safe": ["Use gentle saline nasal sprays", "Stay well hydrated", "Avoid cigarette smoke"], "avoid": ["Early antibiotics for short colds", "Forceful nose blowing", "Dry dusty air"]}, {"id": "pharyngitis", "title": "Pharyngitis & Tonsillitis", "category": "Respiratory", "subcategory": "Upper Respiratory", "subtitle": "Inflammation of the throat or tonsils causing soreness and pain when swallowing.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Most sore throats are viral and improve within a week with soothing care. A smaller fraction are bacterial (like Strep throat) requiring medical evaluation.", "overview": "Acute inflammation of the pharyngeal mucosa and/or palatine tonsils.", "causes": "Common respiratory viruses (majority) or bacteria such as Group A Streptococcus.", "steps": ["Droplet exposure", "Local mucosal invasion", "Immune swelling", "Pain on swallowing"], "symptoms": "Sore throat, painful swallowing, red swollen tonsils (sometimes with white patches), fever, and swollen neck lymph nodes.", "seeDoctor": "Seek prompt care for difficulty breathing or swallowing saliva, muffled voice, severe one-sided pain, or high fever lasting >48 hours.", "prevention": "Wash hands often, avoid sharing cups/utensils, and cover coughs and sneezes.", "facts": {"Type": "Upper Respiratory", "Top Cause": "Viral", "Alarm Sign": "Drooling / hard breathing", "Habit": "Warm salt gargles"}, "safe": ["Gargle gently with warm salt water", "Rest voice and drink warm fluids", "Wash hands frequently"], "avoid": ["Unprescribed antibiotics for mild colds", "Sharing drinking glasses", "Tobacco smoke irritation"]}, {"id": "acute-bronchitis", "title": "Acute Bronchitis", "category": "Respiratory", "subcategory": "Airway Diseases", "subtitle": "Short-term inflammation of the main bronchial tubes causing a persistent cough.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Acute bronchitis typically follows a viral cold and causes a lingering cough that can last 2–3 weeks even after other symptoms resolve.", "overview": "Self-limiting viral inflammation of the tracheobronchial tree.", "causes": "Respiratory viruses (over 90% of cases) or acute irritation from smoke, fumes, or heavy air pollution.", "steps": ["Viral airway infection", "Epithelial irritation", "Mucus hypersecretion", "Lingering cough"], "symptoms": "Persistent cough (dry or with clear/yellow mucus), mild chest soreness from coughing, fatigue, and mild wheeze.", "seeDoctor": "See a doctor for high fever, coughing up blood, shortness of breath, or a cough lasting more than 3 weeks.", "prevention": "Hand hygiene, avoiding smoke and fumes, good ventilation, and annual flu vaccination.", "facts": {"Type": "Acute Lower Airway", "Top Cause": "Viral (>90%)", "Duration": "1–3 weeks", "Antibiotics": "Usually not needed"}, "safe": ["Drink warm fluids to soothe cough", "Rest and avoid smoke", "Use honey/warm water (for ages >1 yr)"], "avoid": ["Smoking or smoky rooms", "Demanding antibiotics for viral cough", "Ignoring breathlessness"]}, {"id": "pneumonia", "title": "Pneumonia", "category": "Respiratory", "subcategory": "Lung Infections", "subtitle": "Infection of the lung air sacs (alveoli) causing fluid buildup, cough, and fever.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Pneumonia can be bacterial, viral, or fungal and ranges from mild to life-threatening—especially in infants, older adults, and people with chronic illnesses.", "overview": "Acute infectious consolidation of pulmonary alveoli impairing gas exchange.", "causes": "Bacteria (e.g., Streptococcus pneumoniae), viruses (influenza, RSV), or aspiration of food/liquids.", "steps": ["Pathogen reaches alveoli", "Inflammatory exudate", "Reduced oxygen exchange", "Fever, cough, dyspnea"], "symptoms": "Fever with chills, cough producing phlegm, chest pain worsened by breathing/coughing, fast breathing, and fatigue.", "seeDoctor": "Seek urgent care for rapid or labored breathing, chest pain, high persistent fever, bluish lips, or confusion (common in elderly).", "prevention": "Pneumococcal and influenza vaccinations for eligible groups, hand hygiene, good nutrition, avoiding smoke, and managing chronic illnesses.", "facts": {"Type": "Lung Infection", "Site": "Alveoli", "Vaccine": "Pneumococcal & flu", "Key Sign": "Fast breathing / fever"}, "safe": ["Stay current on recommended vaccines", "Avoid tobacco & indoor smoke", "Seek early care for fever + cough"], "avoid": ["Delaying care for fast breathing", "Smoking during recovery", "Poor oral hygiene in elderly"]}, {"id": "bronchiectasis", "title": "Bronchiectasis", "category": "Respiratory", "subcategory": "Airway Diseases", "subtitle": "Permanent abnormal widening of airways leading to chronic mucus buildup.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Bronchiectasis often develops after severe or repeated lung infections (such as prior TB or childhood pneumonia), trapping mucus and inviting recurrent infections.", "overview": "Irreversible bronchial dilation with impaired mucociliary clearance.", "causes": "Prior severe infections (TB, pertussis, pneumonia), airway obstruction, or underlying immune/genetic disorders.", "steps": ["Airway injury & infection", "Weakened bronchial walls", "Mucus pooling", "Recurrent flare-ups"], "symptoms": "Chronic daily cough with large amounts of sputum, occasional blood streaks, fatigue, and recurrent chest infections.", "seeDoctor": "See a pulmonologist for daily chronic sputum production, coughing up blood, or frequent chest infections.", "prevention": "Early treatment of respiratory infections, childhood vaccinations, TB prevention/completion, and avoiding smoking.", "facts": {"Type": "Chronic Structural", "Hallmark": "Permanent dilation", "Key Sign": "Daily sputum cough", "Prevention": "Vaccines & TB care"}, "safe": ["Keep up with flu/pneumococcal shots", "Maintain hydration to thin mucus", "Avoid smoke and dust"], "avoid": ["Ignoring chronic wet cough", "Tobacco exposure", "Delaying care for coughing blood"]}, {"id": "pulmonary-tb", "title": "Pulmonary Tuberculosis (Details)", "category": "Respiratory", "subcategory": "Lung Infections", "subtitle": "How TB specifically affects lung parenchyma, cavities, and airway transmission.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Pulmonary TB is the most common and contagious form of tuberculosis. Understanding lung cavity formation helps explain why prolonged cough warrants early sputum testing.", "overview": "Mycobacterial lung disease characterized by caseating granulomas, typically in the upper lobes.", "causes": "Mycobacterium tuberculosis inhaled into well-ventilated upper lung zones.", "steps": ["Primary Ghon focus", "Latency or reactivation", "Caseation & cavitation", "Airborne transmission"], "symptoms": "Persistent cough (>2 weeks), hemoptysis (blood in sputum), chest pain, evening fever, night sweats, and weight loss.", "seeDoctor": "Seek immediate sputum evaluation for a 2+ week cough or any blood-streaked sputum.", "prevention": "Ventilation, cough hygiene, early screening of contacts, and completing full prescribed treatment if diagnosed.", "facts": {"Type": "Lung Infection", "Classic Site": "Upper lobes", "Screen": "Sputum / CBNAAT", "Spread": "Airborne"}, "safe": ["Practice cough etiquette", "Maintain sunlit ventilated rooms", "Complete full screening if exposed"], "avoid": ["Spitting in public", "Stopping TB medicines early", "Ignoring prolonged weight loss"]}, {"id": "seasonal-viral-respiratory", "title": "Seasonal Viral Infections", "category": "Respiratory", "subcategory": "Upper Respiratory", "subtitle": "Acute upper respiratory illnesses like the common cold peaking with weather shifts.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Seasonal temperature shifts and increased indoor crowding drive waves of common cold viruses. Simple hygiene and ventilation prevent most spread.", "overview": "Self-limiting viral infections of the nose, throat, and upper airways.", "causes": "Rhinoviruses, seasonal coronaviruses, parainfluenza, and other droplets-spread viruses.", "steps": ["Droplet inhalation", "Nasal epithelial entry", "Mucosal inflammation", "Congestion & cough"], "symptoms": "Sneezing, runny or blocked nose, mild sore throat, light cough, and occasional low-grade fever.", "seeDoctor": "Consult a doctor if symptoms worsen after 7–10 days, or if high fever, ear pain, or trouble breathing appear.", "prevention": "Frequent handwashing, ventilating indoor rooms, avoiding touching your face, and wearing a mask if symptomatic.", "facts": {"Type": "Viral Upper Airway", "Peak": "Seasonal changes", "Antibiotics": "Not effective", "Recovery": "Usually 7–10 days"}, "safe": ["Wash hands frequently", "Rest and drink warm fluids", "Ventilate bedrooms and classrooms"], "avoid": ["Taking antibiotics for colds", "Touching eyes/nose with unwashed hands", "Crowded spaces while ill"]}, {"id": "pleural-effusion", "title": "Pleural Effusion", "category": "Respiratory", "subcategory": "Pleural & Vascular", "subtitle": "Abnormal buildup of fluid in the space between the lungs and chest wall.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Pleural effusion is not a standalone disease but a sign of an underlying condition—commonly TB, pneumonia, heart failure, or kidney/liver disease.", "overview": "Accumulation of transudative or exudative fluid in the pleural cavity.", "causes": "Heart failure, pneumonia, tuberculosis, malignancy, nephrotic syndrome, or cirrhosis.", "steps": ["Underlying pressure/inflammation", "Fluid enters pleural space", "Lung compression", "Breathlessness & chest pain"], "symptoms": "Shortness of breath, sharp chest pain worsened by deep breathing, and a dry cough.", "seeDoctor": "Seek prompt medical evaluation for unexplained shortness of breath, sharp chest pain, or fever with breathing difficulty.", "prevention": "Managing underlying heart failure, preventing pneumonia and TB, and early evaluation of persistent chest symptoms.", "facts": {"Type": "Pleural Condition", "Types": "Transudate / Exudate", "Top Causes": "HF, Pneumonia, TB", "Diagnosis": "CXR / Ultrasound"}, "safe": ["Seek early evaluation for chest pain", "Manage heart & kidney health", "Complete TB/pneumonia screening"], "avoid": ["Ignoring progressive breathlessness", "Delaying chest imaging when advised", "Smoking"]}, {"id": "sleep-apnea", "title": "Obstructive Sleep Apnea", "category": "Respiratory", "subcategory": "Airway Diseases", "subtitle": "Repeated brief pauses in breathing during sleep caused by throat airway collapse.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Sleep apnea fragments sleep and lowers nighttime oxygen levels, raising the risk of daytime fatigue, hypertension, and heart disease.", "overview": "Repetitive upper airway collapse during sleep causing intermittent hypoxia and arousals.", "causes": "Excess weight around the neck, enlarged tonsils, narrow airway anatomy, aging, and evening alcohol/sedatives.", "steps": ["Muscle relaxation in sleep", "Upper airway collapse", "Oxygen dip & micro-arousal", "Daytime sleepiness"], "symptoms": "Loud snoring, witnessed gasping or breathing pauses, morning headaches, dry mouth, and excessive daytime sleepiness.", "seeDoctor": "See a doctor if a partner notices breathing pauses, or if you feel exhausted and sleepy despite a full night in bed.", "prevention": "Maintaining a healthy weight, sleeping on your side, avoiding alcohol before bedtime, and avoiding sedatives.", "facts": {"Type": "Sleep-Disordered Breathing", "Key Risk": "Hypertension / fatigue", "Diagnosis": "Sleep study", "Tip": "Side sleeping"}, "safe": ["Maintain a healthy body weight", "Sleep on your side instead of back", "Keep a regular sleep schedule"], "avoid": ["Alcohol close to bedtime", "Driving while very drowsy", "Ignoring loud gasping snoring"]}, {"id": "silicosis", "title": "Silicosis (Occupational)", "category": "Respiratory", "subcategory": "Interstitial & Occupational", "subtitle": "Preventable lung scarring caused by inhaling fine crystalline silica dust.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Silicosis affects workers in mining, quarrying, stone-cutting, construction, and sandblasting. It is incurable once established but completely preventable with dust control.", "overview": "Chronic nodular pulmonary fibrosis triggered by inhaled silica particles.", "causes": "Prolonged occupational inhalation of respirable crystalline silica dust without proper protection.", "steps": ["Silica dust inhalation", "Macrophage inflammation", "Fibrotic lung nodules", "Shortness of breath & TB risk"], "symptoms": "Progressive shortness of breath, chronic cough, fatigue, and heightened vulnerability to tuberculosis.", "seeDoctor": "Seek routine occupational chest checks if you work around stone, sand, concrete, or mining dust.", "prevention": "Wet cutting methods, local exhaust ventilation, proper N95/respirator masks, and periodic medical surveillance.", "facts": {"Type": "Occupational Lung", "Preventable": "100% with controls", "Linked Risk": "Higher TB risk", "Key Tool": "Wet methods & masks"}, "safe": ["Use proper respiratory protection", "Apply wet-dust suppression at work", "Get regular occupational lung checks"], "avoid": ["Dry sweeping/cutting silica dust", "Working without fitted masks", "Smoking (multiplies risk)"]}, {"id": "laryngitis", "title": "Laryngitis", "category": "Respiratory", "subcategory": "Upper Respiratory", "subtitle": "Inflammation of the voice box causing hoarseness or temporary loss of voice.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Acute laryngitis is usually viral or caused by voice strain and settles within 1–2 weeks. Persistent hoarseness warrants medical evaluation.", "overview": "Mucosal edema and inflammation of the vocal cords.", "causes": "Viral infections, yelling/voice overuse, acid reflux (GERD), smoking, or irritant fumes.", "steps": ["Viral or mechanical strain", "Vocal cord swelling", "Altered vibration", "Hoarseness"], "symptoms": "Hoarse or weak voice, dry throat, tickling cough, and throat discomfort.", "seeDoctor": "See an ENT or physician if hoarseness lasts more than 2–3 weeks, or if you have trouble breathing, swallowing, or cough up blood.", "prevention": "Avoid shouting or whispering (which strains cords), stay hydrated, avoid smoking, and manage acid reflux.", "facts": {"Type": "Upper Airway", "Red Flag": "Hoarse >2–3 weeks", "First Aid": "Voice rest", "Hydration": "Warm fluids"}, "safe": ["Rest your voice completely", "Sip warm water and humidify air", "Avoid smoking and dusty air"], "avoid": ["Whispering forcefully", "Clearing throat repeatedly", "Ignoring prolonged hoarseness"]}, {"id": "croup", "title": "Croup", "category": "Respiratory", "subcategory": "Upper Respiratory", "subtitle": "A viral upper airway infection in young children causing a 'barking' cough.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Croup causes swelling just below the vocal cords in children (usually ages 6 months to 5 years), often worsening at night.", "overview": "Viral laryngotracheobronchitis narrowing the subglottic airway.", "causes": "Most commonly parainfluenza viruses transmitted via droplets.", "steps": ["Viral infection", "Subglottic swelling", "Narrowed airway", "Barking cough & stridor"], "symptoms": "Harsh seal-like barking cough, hoarse voice, and a high-pitched squeaking sound (stridor) when breathing in.", "seeDoctor": "Seek emergency care immediately if the child has stridor at rest, chest wall pulling in, drooling, agitation, or bluish lips.", "prevention": "Good handwashing, keeping children away from sick contacts, and staying up to date on routine childhood vaccines.", "facts": {"Type": "Pediatric Viral", "Age Group": "6 mo – 5 yrs", "Classic Sign": "Barking cough", "Urgent": "Stridor at rest"}, "safe": ["Keep the child calm (crying worsens swelling)", "Offer cool mist / fresh night air", "Keep upright & hydrated"], "avoid": ["Panic or agitating the child", "Hot steam scalding risk", "Ignoring breathing difficulty at rest"]}, {"id": "whooping-cough", "title": "Pertussis (Whooping Cough)", "category": "Respiratory", "subcategory": "Lung Infections", "subtitle": "A contagious bacterial infection causing intense coughing fits, preventable by vaccine.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Pertussis causes prolonged coughing spells that can be particularly dangerous for young infants who have not completed vaccination.", "overview": "Bordetella pertussis infection paralyzing airway cilia and impairing mucus clearance.", "causes": "Airborne droplets from coughing or sneezing by an infected person.", "steps": ["Airborne exposure", "Ciliary damage", "Thick mucus buildup", "Severe coughing fits"], "symptoms": "Mild cold symptoms followed by severe rapid coughing fits ending in a high-pitched 'whoop' inhale, sometimes with vomiting.", "seeDoctor": "Seek prompt care for severe coughing fits, pauses in breathing in infants, vomiting after coughs, or bluish lips.", "prevention": "Routine DTaP/DTP childhood vaccination and Tdap boosters (including during pregnancy to protect newborns).", "facts": {"Type": "Bacterial", "Vaccine": "DTaP / DTP / Tdap", "High Risk": "Young infants", "Key Sign": "Paroxysmal cough"}, "safe": ["Keep childhood & maternal vaccines current", "Isolate suspected cases early", "Practice cough hygiene"], "avoid": ["Exposing newborns to coughing visitors", "Delaying infant immunization", "Ignoring apnea in babies"]}, {"id": "lung-cancer-risk", "title": "Lung Cancer (Prevention)", "category": "Respiratory", "subcategory": "Interstitial & Occupational", "subtitle": "Malignant growth in lung tissue strongly linked to tobacco and air pollutants.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Most cases of lung cancer are preventable. Avoiding tobacco smoke and occupational carcinogens drastically reduces lifetime risk.", "overview": "Uncontrolled cellular proliferation arising from bronchial or alveolar epithelium.", "causes": "Tobacco smoking (primary cause), secondhand smoke, radon gas, asbestos, air pollution, and occupational chemicals.", "steps": ["Chronic carcinogen exposure", "DNA mutations", "Dysplasia & malignant clone", "Tumor growth & spread"], "symptoms": "Persistent new cough, coughing up blood, unexplained weight loss, chest pain, hoarseness, and shortness of breath.", "seeDoctor": "Consult a doctor immediately for coughing up blood, a persistent changing cough, unexplained weight loss, or persistent chest pain.", "prevention": "Never start smoking or quit as soon as possible, avoid secondhand smoke, and use protective gear against industrial dusts.", "facts": {"Type": "Malignancy", "Top Cause": "Tobacco smoke", "Preventable": "Majority of cases", "Alarm Sign": "Coughing blood"}, "safe": ["Avoid all tobacco & secondhand smoke", "Ensure clean indoor air ventilation", "Seek early checks for persistent cough"], "avoid": ["Smoking or vaping carcinogens", "Ignoring blood in sputum", "Asbestos/chemical dust exposure"]}, {"id": "pulmonary-fibrosis", "title": "Interstitial Lung Disease", "category": "Respiratory", "subcategory": "Interstitial & Occupational", "subtitle": "Scarring and stiffness of lung tissue making breathing gradually harder.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Interstitial lung diseases (ILD) cause inflammation and progressive fibrosis in the delicate tissue between air sacs, reducing oxygen transfer.", "overview": "Heterogeneous group of diffuse parenchymal lung disorders leading to restrictive physiology.", "causes": "Autoimmune diseases, environmental/organic dust exposures (mold, bird droppings), certain drugs, or idiopathic (unknown).", "steps": ["Alveolar wall injury", "Chronic inflammation", "Fibroblast scarring", "Stiff lungs & low oxygen"], "symptoms": "Gradual shortness of breath on exertion, persistent dry hacking cough, and fatigue.", "seeDoctor": "See a pulmonologist for persistent dry cough and unexplained breathlessness lasting several months.", "prevention": "Avoid occupational dusts, indoor mold, bird/hay dusts if sensitive, and quit smoking.", "facts": {"Type": "Restrictive Lung", "Pattern": "Dry cough + dyspnea", "Workup": "HRCT chest / PFT", "Protect": "Avoid dust & mold"}, "safe": ["Avoid indoor mold and dusty exposures", "Stay current on lung vaccines", "Keep active with medical guidance"], "avoid": ["Tobacco smoke", "Ignoring slow worsening breathlessness", "Unprotected organic dust work"]}, {"id": "pneumothorax", "title": "Pneumothorax (Collapsed Lung)", "category": "Respiratory", "subcategory": "Pleural & Vascular", "subtitle": "Air leaking into the chest space causing part or all of a lung to collapse.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Pneumothorax can happen spontaneously (sometimes in tall, thin young adults or people with COPD) or after chest trauma.", "overview": "Presence of air in the pleural cavity disrupting negative intrapleural pressure.", "causes": "Chest trauma, ruptured small lung blebs, underlying COPD/TB, or smoking.", "steps": ["Pleural tear or bleb rupture", "Air enters pleural space", "Loss of negative pressure", "Lung collapse"], "symptoms": "Sudden sharp one-sided chest pain and sudden shortness of breath.", "seeDoctor": "Seek emergency medical care immediately for sudden sharp chest pain accompanied by shortness of breath.", "prevention": "Quitting smoking significantly lowers spontaneous pneumothorax risk; use seatbelts and safety gear to prevent chest trauma.", "facts": {"Type": "Pleural Emergency", "Onset": "Sudden", "Top Risk": "Smoking & trauma", "Key Sign": "Sharp 1-sided pain"}, "safe": ["Wear seatbelts to prevent trauma", "Quit smoking to protect lung tissue", "Seek ER care for sudden pain"], "avoid": ["Flying/diving right after recovery", "Ignoring sudden breathlessness", "Continuing to smoke"]}, {"id": "pulmonary-embolism", "title": "Pulmonary Embolism (PE)", "category": "Respiratory", "subcategory": "Pleural & Vascular", "subtitle": "A blood clot blocking a lung artery, most often traveling from leg veins (DVT).", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Pulmonary embolism is a life-threatening emergency linked closely to prolonged immobility, recent surgery, or clotting disorders.", "overview": "Obstruction of pulmonary arterial circulation by a thromboembolus, usually from deep vein thrombosis.", "causes": "Long flights/bed rest, recent major surgery, leg fractures, cancer, pregnancy, smoking, or estrogen therapy.", "steps": ["Venous stasis in legs", "DVT clot forms", "Clot travels to lung artery", "Sudden dyspnea & chest pain"], "symptoms": "Sudden shortness of breath, sharp chest pain worsening on inhale, rapid heart rate, and sometimes coughing blood or swollen leg.", "seeDoctor": "Call emergency services immediately for sudden unexplained breathlessness, chest pain, fainting, or a painful swollen calf.", "prevention": "Walk and stretch legs during long journeys, stay hydrated, move early after surgery, and follow prescribed preventive measures.", "facts": {"Type": "Vascular Emergency", "Source": "Mostly leg DVT", "Prevention": "Move on long trips", "Red Flag": "Sudden dyspnea"}, "safe": ["Stretch/walk every 1–2 hrs on long trips", "Stay hydrated while traveling", "Notice one-sided leg swelling early"], "avoid": ["Sitting motionless for long hours", "Ignoring calf pain & swelling", "Delaying ER care for sudden dyspnea"]}, {"id": "amr", "title": "Antimicrobial Resistance (AMR)", "category": "Public Health", "subcategory": "Stewardship & Safety", "subtitle": "How bacteria evolve to survive antibiotics—and why stewardship protects everyone.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Antimicrobial resistance threatens modern medicine by making routine bacterial infections harder to treat. Responsible antibiotic use in humans and agriculture is essential.", "overview": "Adaptation of microbes to withstand drugs through enzymatic inactivation, target changes, or efflux pumps.", "causes": "Using antibiotics for viral colds/flu, incomplete courses, self-medication, and agricultural antibiotic overuse.", "steps": ["Antibiotic misuse", "Selective survival pressure", "Resistant gene transfer", "Treatment failure risk"], "symptoms": "Not a single illness—shows up as common infections persisting or worsening despite standard antibiotics.", "seeDoctor": "Always consult a qualified doctor before starting antibiotics, and return if an infection does not improve as expected.", "prevention": "Never take antibiotics for viral illnesses, finish prescribed courses accurately, prevent infections with hygiene, and vaccinate.", "facts": {"Type": "Global Priority", "Driver": "Misuse / overuse", "Sources": "WHO / ICMR", "Action": "Stewardship"}, "safe": ["Take antibiotics only when prescribed", "Wash hands & stay vaccinated", "Follow exact dose & duration"], "avoid": ["Buying antibiotics OTC for colds", "Sharing leftover prescriptions", "Stopping courses early"]}, {"id": "iron-deficiency-anemia", "title": "Iron-Deficiency Anemia", "category": "Public Health", "subcategory": "Nutrition & Deficiencies", "subtitle": "Reduced oxygen-carrying capacity in blood caused by depleted iron stores.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Iron-deficiency anemia is the most common nutritional deficiency globally, disproportionately affecting children, adolescent girls, and women.", "overview": "Microcytic, hypochromic anemia resulting from inadequate iron for hemoglobin synthesis.", "causes": "Low dietary iron intake, poor absorption, heavy menstrual bleeding, pregnancy demand, or intestinal worms.", "steps": ["Low iron balance", "Depleted ferritin stores", "Small pale RBCs", "Fatigue & pallor"], "symptoms": "Persistent fatigue, weakness, pale skin or lower eyelids, dizziness, brittle nails, and shortness of breath on exertion.", "seeDoctor": "See a doctor for a simple CBC and ferritin test if you experience ongoing fatigue, dizziness, or heavy menstrual bleeding.", "prevention": "Pair iron-rich foods (leafy greens, lentils, jaggery, meat/eggs) with Vitamin C (citrus, amla), avoid tea/coffee with meals, and deworm as advised.", "facts": {"Type": "Nutritional Deficiency", "Hallmark": "Low ferritin / Hb", "Boost": "Vitamin C pairing", "Block": "Tea/coffee w/ meals"}, "safe": ["Pair iron foods with citrus/amla", "Eat diverse whole foods daily", "Screen periodically if at risk"], "avoid": ["Tea or coffee right with meals", "Ignoring persistent fatigue", "Blind high-dose iron self-dosing"]}, {"id": "vitamin-d-deficiency", "title": "Vitamin D Deficiency", "category": "Public Health", "subcategory": "Nutrition & Deficiencies", "subtitle": "Low vitamin D impairing calcium absorption, bone strength, and muscle function.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Despite abundant sunlight, indoor lifestyles and low dietary intake make Vitamin D deficiency widespread across all age groups.", "overview": "Insufficient 25-hydroxyvitamin D leading to impaired bone mineralization (rickets in kids, osteomalacia in adults).", "causes": "Limited safe sun exposure, dark skin pigmentation with indoor work, poor dietary intake, and aging.", "steps": ["Low sun / diet intake", "Low 25(OH)D levels", "Reduced calcium uptake", "Bone ache & weakness"], "symptoms": "Bone or lower back aches, proximal muscle weakness, fatigue, and frequent fractures in severe deficiency.", "seeDoctor": "Get a 25(OH)D blood test if you have persistent bone pain, muscle weakness, or minimal sunlight exposure.", "prevention": "Brief regular morning sunlight exposure on arms/face, fortified dairy/foods, eggs/fish, and guided supplementation when needed.", "facts": {"Type": "Nutritional", "Classic In Kids": "Rickets", "Test": "25(OH) Vitamin D", "Key Source": "Sunlight & diet"}, "safe": ["Get brief morning sunlight regularly", "Include fortified foods & eggs", "Test before high-dose supplements"], "avoid": ["Excessive megadoses without testing", "Complete indoor isolation", "Ignoring bone/muscle aches"]}, {"id": "vitamin-b12-deficiency", "title": "Vitamin B12 Deficiency", "category": "Public Health", "subcategory": "Nutrition & Deficiencies", "subtitle": "Deficiency affecting red blood cell production and healthy nerve function.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Vitamin B12 is essential for DNA synthesis and myelin nerve insulation. Strictly plant-based diets and long-term acid-suppressing drugs increase risk.", "overview": "Megaloblastic anemia and potential neurological degeneration due to low cobalamin.", "causes": "Strict vegetarian/vegan diet without fortification, pernicious anemia, long-term PPI/metformin use, or gut malabsorption.", "steps": ["Low intake or absorption", "Depleted liver B12 stores", "Megaloblastic RBCs", "Anemia & nerve tingling"], "symptoms": "Fatigue, pale skin, tingling or numbness in hands/feet, sore red tongue, memory changes, and balance difficulty.", "seeDoctor": "Seek evaluation for numbness, tingling, balance trouble, or unexplained fatigue—early care prevents lasting nerve damage.", "prevention": "Include dairy, eggs, fish, or B12-fortified foods; vegetarians/vegans and seniors should discuss routine screening or supplements.", "facts": {"Type": "Nutritional", "RBC Type": "Megaloblastic", "Risk Group": "Vegans & seniors", "Nerve Sign": "Tingling / numbness"}, "safe": ["Eat B12 sources or fortified foods", "Check levels on long-term PPIs/metformin", "Treat early to protect nerves"], "avoid": ["Ignoring hand/foot tingling", "Unsupervised folic acid masking B12", "Long-term unmonitored restriction"]}, {"id": "vitamin-a-deficiency", "title": "Vitamin A Deficiency (Xerophthalmia)", "category": "Public Health", "subcategory": "Nutrition & Deficiencies", "subtitle": "A leading preventable cause of childhood night blindness and corneal dryness.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Vitamin A supports vision, epithelial integrity, and immune defense. Deficiency produces ocular dryness (xerosis), Bitot's spots, and increased infection risk.", "overview": "Micronutrient deficiency causing impaired rhodopsin synthesis and squamous metaplasia of ocular surfaces.", "causes": "Poor dietary intake of green leafy vegetables/orange fruits/dairy, severe malnutrition, measles, or chronic diarrhea.", "steps": ["Low liver Vit A stores", "Night blindness (XN)", "Conjunctival xerosis & Bitot's", "Corneal damage risk"], "symptoms": "Difficulty seeing in dim light (night blindness), dry lusterless eyes, foamy white Bitot's spots, and frequent childhood infections.", "seeDoctor": "Seek prompt evaluation for night blindness or dry white patches on a child's eye—early Vitamin A prevents blindness.", "prevention": "Breastfeeding, dietary diversity (carrots, pumpkin, mango, spinach, eggs, dairy), and national pediatric Vitamin A supplementation programs.", "facts": {"Type": "Public Health Nutrition", "Early Sign": "Night blindness", "Classic Sign": "Bitot's spots", "Program": "National Vit A prophylaxis"}, "safe": ["Eat orange/yellow fruits & dark greens", "Follow pediatric Vitamin A schedules", "Promote exclusive breastfeeding"], "avoid": ["Ignoring dim-light vision trouble", "Excess high-dose Vit A without guidance", "Poor dietary diversity in kids"]}, {"id": "iodine-deficiency", "title": "Iodine Deficiency Disorders", "category": "Public Health", "subcategory": "Nutrition & Deficiencies", "subtitle": "Preventable micronutrient deficiency causing goiter and impaired brain development.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Iodine is indispensable for thyroid hormone production. Universal salt iodization is one of the most successful public health interventions in history.", "overview": "Spectrum of thyroid and neurodevelopmental disorders caused by insufficient dietary iodine.", "causes": "Living in iodine-depleted soils without using iodized salt or seafood.", "steps": ["Low dietary iodine", "Low T3/T4 synthesis", "Compensatory TSH rise", "Goiter & developmental risk"], "symptoms": "Enlarged thyroid gland in the neck (goiter), fatigue, cold intolerance, and developmental delay in affected infants.", "seeDoctor": "See a doctor for any visible neck swelling, difficulty swallowing, or persistent fatigue.", "prevention": "Consistently use properly stored iodized salt in household cooking.", "facts": {"Type": "Public Health Nutrition", "Classic Sign": "Goiter", "Prevention": "Iodized salt", "Key Group": "Pregnant women & kids"}, "safe": ["Use iodized salt in airtight containers", "Store salt away from heat/moisture", "Ensure adequate intake in pregnancy"], "avoid": ["Using uniodized rock salt exclusively", "Storing salt open in damp kitchens", "Ignoring neck swellings"]}, {"id": "fluorosis", "title": "Fluorosis (Dental & Skeletal)", "category": "Public Health", "subcategory": "Environmental Health", "subtitle": "Chronic excess fluoride intake from groundwater affecting teeth and bones.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "While tiny amounts of fluoride protect tooth enamel, prolonged exposure to high-fluoride groundwater causes mottled teeth and stiff painful joints.", "overview": "Mineral toxicity from excessive chronic fluoride ingestion during development or adulthood.", "causes": "Drinking groundwater with elevated fluoride levels (>1.5 mg/L) in endemic regions.", "steps": ["Chronic high fluoride intake", "Altered enamel/bone matrix", "Tooth mottling (dental)", "Joint stiffness (skeletal)"], "symptoms": "Chalky white or brown staining/pitting on teeth, joint stiffness, back pain, and restricted mobility in severe skeletal cases.", "seeDoctor": "Consult a doctor or public health center if communities notice widespread tooth staining or unexplained joint stiffness.", "prevention": "Switching to safe low-fluoride water sources, defluoridation filters, rainwater harvesting, and calcium/Vitamin C-rich diets.", "facts": {"Type": "Environmental", "Safe Limit": "≤1.5 mg/L (WHO)", "Types": "Dental & Skeletal", "Prevention": "Safe water source"}, "safe": ["Test local groundwater fluoride", "Use defluoridation or safe piped water", "Eat calcium & Vitamin C rich foods"], "avoid": ["Long-term high-fluoride borewell water", "Swallowing fluoride toothpaste (kids)", "Ignoring early tooth mottling"]}, {"id": "lead-poisoning", "title": "Lead Poisoning", "category": "Public Health", "subcategory": "Environmental Health", "subtitle": "Toxic heavy metal accumulation that severely affects developing brains in children.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "No blood lead level is considered safe. Young children absorb lead far more easily than adults, risking permanent cognitive and behavioral effects.", "overview": "Multi-system toxicity from cumulative heavy metal exposure affecting CNS, blood, and kidneys.", "causes": "Lead-based peeling paint/dust, contaminated soil/water, battery recycling, certain glazed pottery, or unregulated cosmetics/remedies.", "steps": ["Ingestion/inhalation of lead", "Blood & soft tissue uptake", "Bone storage & CNS injury", "Neurodevelopmental effects"], "symptoms": "Often silent in kids; may cause irritability, learning difficulties, abdominal pain, constipation, anemia, and fatigue.", "seeDoctor": "Request blood lead testing if children live near industrial recycling, peeling old paint, or show unexplained abdominal pain and anemia.", "prevention": "Wet-clean dust regularly, wash children's hands/toys often, use lead-free paints, and ensure safe workplace hygiene for exposed workers.", "facts": {"Type": "Environmental Toxin", "Most Vulnerable": "Young children", "Safe Level": "None", "Key Step": "Eliminate source"}, "safe": ["Wet-mop floors to reduce lead dust", "Wash kids' hands & toys frequently", "Ensure iron/calcium rich diets"], "avoid": ["Dry sweeping old paint chips", "Unregulated kohl/traditional remedies", "Bringing work dust home on clothes"]}, {"id": "heat-stroke", "title": "Heat-Related Illness & Stroke", "category": "Public Health", "subcategory": "Environmental Health", "subtitle": "Preventable summer emergencies ranging from heat exhaustion to fatal heat stroke.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "With rising summer heatwaves, recognizing the shift from heat exhaustion (heavy sweating, weakness) to heat stroke (hot dry skin, confusion) saves lives.", "overview": "Thermoregulatory failure causing core body temperature to exceed 40°C with CNS dysfunction.", "causes": "Prolonged extreme heat/humidity, strenuous outdoor work, dehydration, and vulnerable age (elderly/infants).", "steps": ["High heat load", "Sweating & dehydration", "Thermoregulation fails", "Core temp spike & CNS injury"], "symptoms": "Heat exhaustion: heavy sweating, dizziness, nausea. Heat stroke: high body temp, confusion, slurred speech, fainting, or seizures.", "seeDoctor": "Treat confusion, fainting, or hot skin in heat as an emergency: move to shade, cool rapidly with wet cloths/fans, and call emergency care.", "prevention": "Stay hydrated with water/ORS, avoid peak midday sun (12–4 pm), wear light loose cotton clothes, and check on elderly neighbors.", "facts": {"Type": "Environmental Emergency", "Peak Hours": "12 pm – 4 pm", "First Aid": "Cool rapidly immediately", "Key Habit": "Pre-hydrate"}, "safe": ["Drink water/ORS before feeling thirsty", "Wear loose light-colored cotton", "Schedule outdoor work for morning/evening"], "avoid": ["Heavy exertion in midday heat", "Leaving kids/pets in parked cars", "Alcohol or excess caffeine in heatwaves"]}, {"id": "air-pollution-exposure", "title": "Air Pollution & PM2.5 Effects", "category": "Public Health", "subcategory": "Environmental Health", "subtitle": "Tiny airborne particles that penetrate deep into lungs and enter the bloodstream.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Fine particulate matter (PM2.5) affects both respiratory and cardiovascular health, worsening asthma, COPD, and long-term heart attack and stroke risk.", "overview": "Oxidative stress and systemic inflammation driven by chronic inhalation of particulate and gaseous pollutants.", "causes": "Vehicle exhaust, industrial emissions, crop burning, construction dust, and indoor solid/biomass cooking fuels.", "steps": ["PM2.5 inhalation", "Deep alveolar deposition", "Systemic inflammation", "Heart & lung strain"], "symptoms": "Throat irritation, coughing, eye watering, wheezing, and worsened breathlessness in asthma/COPD patients.", "seeDoctor": "Consult a physician if high-pollution days trigger persistent wheezing, chest tightness, or worsening cough.", "prevention": "Check daily AQI, reduce heavy outdoor exercise on poor-AQI days, wear well-fitted N95 masks when polluted, and keep indoor air clean.", "facts": {"Type": "Environmental Risk", "Particle": "PM2.5 / PM10", "Protection": "Fitted N95 on high AQI", "Affected": "Lungs & heart"}, "safe": ["Monitor daily AQI forecasts", "Use N95 masks during severe smog", "Use clean cooking fuels indoors"], "avoid": ["Outdoor jogging in severe smog", "Burning waste or leaves", "Smoking indoors"]}, {"id": "tobacco-use-disorder", "title": "Tobacco & Smoking Harm", "category": "Public Health", "subcategory": "Behavioral & Prevention", "subtitle": "The single largest preventable cause of cancer, heart disease, and COPD worldwide.", "reviewed": "Reviewed Dec 2026", "readTime": "5 min read", "intro": "Both smoked tobacco (cigarettes, bidis) and smokeless tobacco (gutka, khaini) deliver nicotine addiction alongside dozens of potent carcinogens.", "overview": "Chronic chemical and carcinogenic injury affecting oral, respiratory, and vascular systems.", "causes": "Nicotine dependence reinforced by behavioral habits, social cues, and easy availability.", "steps": ["Nicotine addiction", "Repeated toxic exposure", "Endothelial & DNA damage", "Cancer / CAD / COPD"], "symptoms": "Chronic cough, reduced stamina, stained teeth, oral white patches (leukoplakia), and strong cravings when abstaining.", "seeDoctor": "Seek cessation support (counseling and approved NRT options) or see a dentist/doctor for any non-healing mouth patch or ulcer.", "prevention": "Quitting at any age yields immediate cardiovascular and long-term cancer-risk benefits; protect children from secondhand smoke.", "facts": {"Type": "Preventable Risk", "Forms": "Smoked & smokeless", "Oral Warning": "Non-healing ulcer", "Benefit": "Quitting always helps"}, "safe": ["Set a quit date with support", "Protect homes as smoke-free zones", "Check mouth regularly for patches"], "avoid": ["All tobacco & betel quid mixes", "Secondhand smoke exposure", "Ignoring mouth ulcers >2 weeks"]}, {"id": "snakebite-envenomation", "title": "Snakebite First Aid & Safety", "category": "Public Health", "subcategory": "Safety & Emergencies", "subtitle": "Safe, evidence-based emergency steps while reaching anti-venom care immediately.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Prompt hospital care with anti-snake venom (ASV) is the only definitive treatment. Harmful myths (cutting, sucking, tight tourniquets) cost vital time.", "overview": "Systemic neurotoxic or hemotoxic envenomation requiring rapid hospital stabilization.", "causes": "Accidental stepping on or disturbing venomous snakes during farming, walking at night, or monsoon flooding.", "steps": ["Bite / potential venom", "Immobilize limb calmly", "Rapid hospital transport", "ASV if indicated"], "symptoms": "Swelling/pain at bite site, drooping eyelids (ptosis), slurred speech, trouble breathing, or abnormal bleeding.", "seeDoctor": "Go to the nearest hospital immediately after any snakebite—even if symptoms seem mild initially.", "prevention": "Carry a torch/stick when walking at night, wear closed boots in fields, sleep on raised cots with tucked mosquito nets, and keep yards clear.", "facts": {"Type": "Emergency", "Only Cure": "Hospital ASV", "Key First Aid": "Calm & immobilize", "Avoid": "Cutting / tourniquets"}, "safe": ["Keep victim calm & still", "Immobilize limb like a fracture", "Transport fast to hospital"], "avoid": ["Cutting or sucking the wound", "Tying tight tourniquets", "Traditional herbal delays"]}, {"id": "choking-airway", "title": "Choking (Airway Obstruction)", "category": "Public Health", "subcategory": "Safety & Emergencies", "subtitle": "Rapid first aid steps for mild versus severe foreign-body airway blockage.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Quick, calm recognition of choking saves lives. Encourage coughing if the person can speak or cough forcefully; act immediately if the airway is completely blocked.", "overview": "Acute mechanical obstruction of the upper airway preventing breathing.", "causes": "Food boluses (meat, nuts, grapes), small toys, or coins inhaled while eating, talking, or playing.", "steps": ["Assess cough & speech", "5 back blows", "5 abdominal thrusts", "CPR if unresponsive"], "symptoms": "Mild: forceful coughing, able to speak. Severe: silent cough, clutching throat, unable to speak, bluish lips.", "seeDoctor": "Call emergency services for any severe choking episode, and seek medical evaluation afterward even if the object is expelled.", "prevention": "Cut food into small pieces (especially for young children), avoid talking/laughing with a full mouth, and keep small objects away from toddlers.", "facts": {"Type": "Emergency First Aid", "Adults/>1 yr": "5 back blows + 5 thrusts", "Infants <1 yr": "5 back slaps + chest thrusts", "Unresponsive": "Start CPR"}, "safe": ["Encourage coughing if mild", "Alternate 5 back blows & 5 thrusts", "Get post-event medical check"], "avoid": ["Blind finger sweeps in mouth", "Abdominal thrusts in infants <1 yr", "Slapping back if coughing well"]}, {"id": "burn-injury-prevention", "title": "Burn Injuries & First Aid", "category": "Public Health", "subcategory": "Safety & Emergencies", "subtitle": "Immediate cooling first aid and home kitchen safety to prevent severe burns.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Thermal, scald, electrical, and chemical burns are largely preventable at home. Immediate cool running water limits tissue depth and scarring.", "overview": "Tissue injury caused by heat, electricity, chemicals, or radiation.", "causes": "Hot liquids/steam (scalds), open flames, gas stove leaks, electrical faults, and hot irons.", "steps": ["Thermal/chemical injury", "Remove from heat source", "Cool 20 min w/ water", "Clean non-stick cover"], "symptoms": "Redness, pain, swelling, blistering, or charred/white painless skin in deep burns.", "seeDoctor": "Seek urgent care for large burns, deep/white burns, electrical/chemical burns, or burns on the face, hands, joints, or genitals.", "prevention": "Turn pot handles inward, keep hot liquids away from children, check gas hoses regularly, and install smoke alarms.", "facts": {"Type": "Injury First Aid", "Best First Aid": "20 min cool running water", "Never Apply": "Ice, toothpaste, butter", "Check": "Face/hands -> ER"}, "safe": ["Cool burn 20 min with cool tap water", "Remove tight rings/watches gently", "Cover loosely with clean cloth"], "avoid": ["Applying ice, toothpaste, or oil", "Popping burn blisters", "Peeling stuck clothing off skin"]}, {"id": "hand-hygiene-wash", "title": "Hand Hygiene & WASH", "category": "Public Health", "subcategory": "Stewardship & Safety", "subtitle": "The single most cost-effective habit for preventing infectious disease spread.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Clean water, sanitation, and proper handwashing with soap (WASH) dramatically reduce diarrhea, respiratory infections, typhoid, and healthcare-associated spread.", "overview": "Mechanical and chemical removal of transient pathogens from skin surfaces.", "causes": "Poor handwashing after toilet use, before eating/cooking, and lack of clean water access.", "steps": ["Wet hands with clean water", "Lather with soap", "Scrub 20 seconds", "Rinse & air/towel dry"], "symptoms": "Prevents widespread GI, respiratory, and eye infections before symptoms ever start.", "seeDoctor": "Not a disease—a core preventive public health pillar.", "prevention": "Wash hands with soap for at least 20 seconds at critical times: before eating/cooking, after toilet, after coughing, and after caring for sick persons.", "facts": {"Type": "Core Prevention", "Duration": "At least 20 seconds", "Alternative": "60%+ alcohol rub", "Impact": "Cuts GI & URI spread"}, "safe": ["Scrub palms, backs, fingers & nails", "Use clean soap and running water", "Teach kids early handwashing habits"], "avoid": ["Quick 2-second water-only rinse", "Sharing dirty damp hand towels", "Touching eyes/mouth unwashed"]}, {"id": "immunization-schedule", "title": "Immunization & Vaccines", "category": "Public Health", "subcategory": "Behavioral & Prevention", "subtitle": "How vaccines train immune memory safely to prevent severe diseases and outbreaks.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Vaccines expose the immune system to a harmless antigen, building durable memory antibodies and T-cells without the risks of the full disease.", "overview": "Active immunization creating individual protection and community herd immunity.", "causes": "Vaccine hesitancy or missed appointments leave children and communities vulnerable to preventable outbreaks like measles and pertussis.", "steps": ["Antigen presentation", "B & T cell activation", "Memory cells formed", "Rapid defense on exposure"], "symptoms": "Mild expected side effects include brief arm soreness or low-grade fever for 1–2 days.", "seeDoctor": "Consult your pediatrician or clinic if a child missed scheduled vaccines, or for rare persistent high fever after vaccination.", "prevention": "Keep vaccination cards safely, follow national pediatric schedules on time, and discuss adult boosters (Td, flu, Hep B).", "facts": {"Type": "Core Prevention", "Protection": "Individual + Herd", "Key Record": "Immunization card", "Routine": "Childhood & adult"}, "safe": ["Keep immunization records updated", "Follow scheduled booster visits", "Ask doctors to clarify any concerns"], "avoid": ["Skipping vaccines due to rumors", "Missing catch-up doses", "Delaying newborn birth doses"]}, {"id": "mental-wellness-stress", "title": "Chronic Stress & Burnout", "category": "Public Health", "subcategory": "Behavioral & Prevention", "subtitle": "How prolonged unchecked stress impacts sleep, immunity, heart health, and mood.", "reviewed": "Reviewed Dec 2026", "readTime": "4 min read", "intro": "Short-term stress can sharpen focus, but chronic unrelieved stress keeps cortisol elevated—contributing to sleep problems, high blood pressure, fatigue, and burnout.", "overview": "Sustained hypothalamic-pituitary-adrenal (HPA) axis activation affecting mind and body.", "causes": "Academic/work overload, poor sleep, isolation, financial strain, and lack of recovery time.", "steps": ["Chronic stressor", "Elevated cortisol", "Sleep & mood disruption", "Physical & mental fatigue"], "symptoms": "Exhaustion, irritability, difficulty concentrating, headaches, muscle tension, and trouble falling or staying asleep.", "seeDoctor": "Seek professional support if low mood, anxiety, or exhaustion lasts over 2 weeks or interferes with daily life.", "prevention": "Protect 7–8 hours of sleep, exercise regularly, stay connected with friends/family, take short breaks, and set healthy boundaries.", "facts": {"Type": "Public Health / Mental", "Core Buffer": "Sleep & exercise", "Check": "Over 2 weeks -> seek help", "Key Habit": "Social connection"}, "safe": ["Prioritize regular sleep & movement", "Talk openly with trusted peers/family", "Take deliberate rest breaks"], "avoid": ["Ignoring weeks of exhaustion", "Using alcohol/substances to cope", "Isolating when overwhelmed"]}, {"id": "dental-caries", "title": "Dental Caries & Oral Health", "category": "Public Health", "subcategory": "Behavioral & Prevention", "subtitle": "Preventable tooth decay caused by bacterial acid eroding tooth enamel.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Oral health directly reflects and influences overall health. Simple daily brushing and limiting frequent sugary snacks prevent most cavities and gum disease.", "overview": "Bacterial biofilm acid demineralization of enamel and dentin.", "causes": "Frequent sugary foods/drinks, inadequate brushing, lack of fluoride toothpaste, and dry mouth.", "steps": ["Sugars feed oral bacteria", "Acid lowers plaque pH", "Enamel demineralizes", "Cavity forms"], "symptoms": "Tooth sensitivity to sweet/hot/cold, visible dark spots or pits, toothache, and swollen bleeding gums.", "seeDoctor": "See a dentist for persistent toothache, bleeding gums, facial swelling, or routine preventive checkups every 6–12 months.", "prevention": "Brush twice daily with fluoride toothpaste, floss daily, rinse mouth after sugary snacks, and avoid tobacco.", "facts": {"Type": "Oral Public Health", "Habit": "Brush 2x w/ fluoride", "Key Trigger": "Frequent sugars", "Check": "Every 6–12 months"}, "safe": ["Brush twice daily with fluoride paste", "Rinse mouth with water after sweets", "Visit dentist periodically"], "avoid": ["Frequent sipping of sugary drinks", "Sleeping without brushing", "Using tobacco products"]}, {"id": "blood-safety-donation", "title": "Safe Blood Donation", "category": "Public Health", "subcategory": "Stewardship & Safety", "subtitle": "How voluntary, screened blood donation saves lives while keeping donors safe.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Safe blood supply depends on regular voluntary, non-remunerated donors and rigorous screening for HIV, Hepatitis B, Hepatitis C, syphilis, and malaria.", "overview": "Standardized donor screening and transfusion-transmitted infection (TTI) prevention.", "causes": "Shortages and unsafe replacement donations increase transfusion delays and infection risks.", "steps": ["Donor health check", "Sterile single-use collection", "TTI lab screening", "Safe transfusion"], "symptoms": "Most healthy donors feel normal; mild temporary dizziness can happen if dehydrated or unfed.", "seeDoctor": "Inform blood bank staff immediately if you develop a fever or illness within days after donating.", "prevention": "Eat a balanced meal and drink plenty of water before donating, rest briefly afterward, and always donate at licensed blood banks.", "facts": {"Type": "Public Health Pillar", "Age": "18–65 yrs (typical)", "Gap": "3–4 months", "Screened": "HIV, HBV, HCV, etc."}, "safe": ["Hydrate and eat before donating", "Rest 10–15 min afterward", "Donate at licensed blood centers"], "avoid": ["Donating on an empty stomach", "Hiding recent illness/meds", "Heavy lifting same day"]}, {"id": "road-traffic-safety", "title": "Road Traffic Injury Prevention", "category": "Public Health", "subcategory": "Safety & Emergencies", "subtitle": "Evidence-based habits that prevent the leading cause of injury in young adults.", "reviewed": "Reviewed Dec 2026", "readTime": "3 min read", "intro": "Road traffic injuries are a major preventable public health burden. Helmets, seatbelts, safe speeds, and zero impaired driving save tens of thousands of lives yearly.", "overview": "Kinetic injury prevention via protective gear, safe speeds, and attentive driving.", "causes": "Speeding, not wearing helmets/seatbelts, distracted phone use, impaired driving, and poor road visibility.", "steps": ["Risky speed/distraction", "Delayed reaction", "High-energy collision", "Head/spinal trauma"], "symptoms": "Trauma emergencies include bleeding, fractures, loss of consciousness, neck pain, or confusion.", "seeDoctor": "Seek emergency trauma care immediately after any high-impact crash, head hit, or loss of consciousness.", "prevention": "Always wear a certified full-face helmet on two-wheelers, buckle seatbelts in cars, obey speed limits, never use phones while driving, and avoid night speeding.", "facts": {"Type": "Injury Prevention", "Top Saver": "Helmet & seatbelt", "Zero Tolerance": "Phone / alcohol", "High Risk": "Young adults"}, "safe": ["Fasten certified helmet strap every ride", "Always buckle car seatbelts", "Slow down at night & in rain"], "avoid": ["Texting or calling while riding", "Driving tired or impaired", "Riding without a helmet"]}];
+
+        const blogPosts = [
+            {
+                id: 'icmr-respiratory-dec-2026',
+                title: 'ICMR Advisory on Seasonal Respiratory Viruses (Dec 2026)',
+                tag: 'ICMR Advisory',
+                date: 'Dec 2026',
+                readTime: '4 min read',
+                summary: 'Summary of current respiratory surveillance and practical preventive measures for winter months.',
+                body: `
+                    <p>During cooler winter months, viral respiratory infections—including influenza, rhinovirus, and seasonal coronaviruses—typically rise due to increased indoor crowding and lower humidity.</p>
+                    <h2 style="margin-top:16px;">Key Preventive Measures</h2>
+                    <ul style="padding-left:18px; margin-top:8px; color:var(--text-body); font-size:0.92rem; display:flex; flex-direction:column; gap:6px;">
+                        <li>Maintain good cross-ventilation in classrooms, hostels, and living rooms.</li>
+                        <li>Wash hands frequently with soap for at least 20 seconds, or use alcohol-based hand rub.</li>
+                        <li>Wear a well-fitted mask in crowded indoor settings if experiencing cough, fever, or cold symptoms.</li>
+                        <li>Avoid self-medicating with antibiotics for uncomplicated viral colds and flu.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'who-vector-control-2026',
+                title: 'WHO Global Vector Control Response Update',
+                tag: 'WHO Update',
+                date: 'Dec 2026',
+                readTime: '4 min read',
+                summary: 'Overview of regional community interventions for mosquito-borne illnesses like dengue and malaria.',
+                body: `
+                    <p>Vector-borne diseases such as dengue, chikungunya, and malaria remain major public health priorities. Community-level source reduction is the most sustainable defense.</p>
+                    <h2 style="margin-top:16px;">Actionable Community Steps</h2>
+                    <ul style="padding-left:18px; margin-top:8px; color:var(--text-body); font-size:0.92rem; display:flex; flex-direction:column; gap:6px;">
+                        <li>Empty and scrub water storage containers, flowerpots, and cooler trays once every week.</li>
+                        <li>Use window screens, approved repellents during daytime (for Aedes), and treated bed nets at night (for Anopheles).</li>
+                        <li>Seek early testing for acute fever with chills, severe headache, or joint pain.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'amr-stewardship-brief',
+                title: 'Antimicrobial Resistance (AMR): Why Stewardship Matters',
+                tag: 'Public Health',
+                date: 'Dec 2026',
+                readTime: '4 min read',
+                summary: 'How misuse of antibiotics drives resistant bacteria—and everyday habits that protect future treatments.',
+                body: `
+                    <p>Bacteria adapt rapidly to survive antibiotics through beta-lactamases, target-site changes, and efflux pumps. Inappropriate antibiotic use for viral illnesses accelerates resistance across communities.</p>
+                    <p style="margin-top:10px;">Preventing infections through hand hygiene, safe drinking water, and routine vaccination lowers the need for antibiotics in the first place.</p>
+                `
+            }
+        ];
+
+        function getCategoryIcon(cat) {
+            if (cat === 'Infectious Disease') {
+                return { cls: 'cat-inf-icon', svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>' };
+            }
+            if (cat === 'Metabolic & NCD') {
+                return { cls: 'cat-met-icon', svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' };
+            }
+            if (cat === 'Respiratory') {
+                return { cls: 'cat-res-icon', svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v8M9 12c-3 0-5 2-5 5v2h5v-7zM15 12c3 0 5 2 5 5v2h-5v-7z"/></svg>' };
+            }
+            return { cls: 'cat-pub-icon', svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>' };
+        }
+
+        let currentCategory = 'All';
+        let currentSub = 'All';
+
+        function hideAllViews() {
+            ['overview', 'library', 'disease-detail', 'blog', 'blog-detail', 'about', 'contact', 'disclaimer'].forEach(v => {
+                document.getElementById('view-' + v).classList.add('hidden');
+            });
+            document.getElementById('leftSidebar').classList.remove('open');
+        }
+
+        function setActiveSide(key) {
+            document.querySelectorAll('.side-nav-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.side === key);
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('leftSidebar').classList.toggle('open');
+        }
+
+        function showOverview() {
+            hideAllViews();
+            document.getElementById('view-overview').classList.remove('hidden');
+            setActiveSide('overview');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStaticView(name) {
+            hideAllViews();
+            document.getElementById('view-' + name).classList.remove('hidden');
+            setActiveSide('');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSubscribe() {
+            document.getElementById('subscribeCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function getBadges(cat) {
+            if (cat === 'Metabolic & NCD') return ['WHO', 'ICMR', 'Textbooks'];
+            if (cat === 'Respiratory') return ['CDC', 'WHO', 'ICMR'];
+            return ['WHO', 'ICMR', 'Textbooks'];
+        }
+
+        function cardHtml(d) {
+            const badges = getBadges(d.category).map(b => `<span class="source-badge">${b}</span>`).join('');
+            const icon = getCategoryIcon(d.category);
+            return `
+                <article class="guide-card" data-cat="${d.category}" onclick="openDisease('${d.id}')">
+                    <div>
+                        <div class="guide-card-head">
+                            <div class="guide-mini-icon ${icon.cls}">${icon.svg}</div>
+                            <div>
+                                <h3>${d.title}</h3>
+                                <div class="guide-meta-sub">${d.subcategory}</div>
+                            </div>
+                        </div>
+                        <p>${d.subtitle}</p>
+                        <div class="badge-row">${badges}</div>
+                    </div>
+                    <div class="guide-card-foot">
+                        <span>Reviewed Dec 2026</span>
+                        <span class="view-guide-link">View Guide &rarr;</span>
+                    </div>
+                </article>`;
+        }
+
+        function briefHtml(b) {
+            return `
+                <article class="brief-card" onclick="openBlog('${b.id}')">
+                    <h3>${b.title}</h3>
+                    <p>${b.summary}</p>
+                    <div class="brief-author">By Roushan Ahmed, MBBS 3rd Year Student &middot; ${b.date}</div>
+                </article>`;
+        }
+
+        function renderHomeGuides(cat, btn) {
+            document.querySelectorAll('#homeTabBar .tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            let list;
+            if (cat === 'All') {
+                list = [
+                    diseases.find(d => d.id === 'dengue'),
+                    diseases.find(d => d.id === 'type-2-diabetes'),
+                    diseases.find(d => d.id === 'influenza'),
+                    diseases.find(d => d.id === 'hypertension'),
+                    diseases.find(d => d.id === 'copd'),
+                    diseases.find(d => d.id === 'amr')
+                ].filter(Boolean);
+            } else {
+                list = diseases.filter(d => d.category === cat).slice(0, 6);
+            }
+            document.getElementById('homeGuidesGrid').innerHTML = list.map(cardHtml).join('');
+        }
+
+        function openCategory(cat) {
+            currentCategory = cat;
+            currentSub = 'All';
+            hideAllViews();
+            document.getElementById('view-library').classList.remove('hidden');
+            setActiveSide(cat);
+            renderLibrary();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setSubFilter(sub) {
+            currentSub = sub;
+            renderLibrary();
+        }
+
+        function renderLibrary() {
+            const q = document.getElementById('globalSearch').value.toLowerCase().trim();
+            const subBar = document.getElementById('subFilterBar');
+
+            if (currentCategory !== 'All' && !q) {
+                const subs = [...new Set(diseases.filter(d => d.category === currentCategory).map(d => d.subcategory))];
+                subBar.innerHTML = `<button class="sub-pill ${currentSub === 'All' ? 'active' : ''}" onclick="setSubFilter('All')">All</button>` +
+                    subs.map(s => `<button class="sub-pill ${currentSub === s ? 'active' : ''}" onclick="setSubFilter('${s}')">${s}</button>`).join('');
+                subBar.classList.remove('hidden');
+            } else {
+                subBar.classList.add('hidden');
+            }
+
+            const filtered = diseases.filter(d => {
+                const matchCat = q ? true : (currentCategory === 'All' || d.category === currentCategory);
+                const matchSub = q ? true : (currentSub === 'All' || d.subcategory === currentSub);
+                const matchQ = !q ||
+                    d.title.toLowerCase().includes(q) ||
+                    d.subtitle.toLowerCase().includes(q) ||
+                    d.category.toLowerCase().includes(q) ||
+                    d.subcategory.toLowerCase().includes(q) ||
+                    d.symptoms.toLowerCase().includes(q);
+                return matchCat && matchSub && matchQ;
+            });
+
+            document.getElementById('libraryTitle').textContent = q
+                ? `Search results for "${document.getElementById('globalSearch').value.trim()}"`
+                : (currentCategory === 'All' ? 'All Disease Guides' : currentCategory);
+            document.getElementById('librarySubtitle').textContent = `Showing ${filtered.length} of ${diseases.length} guides`;
+            document.getElementById('libraryGrid').innerHTML = filtered.length
+                ? filtered.map(cardHtml).join('')
+                : '<p style="color:var(--text-muted);">No matching guides found. Try a different keyword.</p>';
+        }
+
+        function handleSearch(val) {
+            if (val.trim().length > 0) {
+                hideAllViews();
+                document.getElementById('view-library').classList.remove('hidden');
+                renderLibrary();
+            } else {
+                showOverview();
+            }
+        }
+
+        function openDisease(id) {
+            const d = diseases.find(x => x.id === id);
+            if (!d) return;
+            currentCategory = d.category;
+            hideAllViews();
+            document.getElementById('view-disease-detail').classList.remove('hidden');
+            setActiveSide(d.category);
+
+            const badges = getBadges(d.category).map(b => `<span class="source-badge">${b}</span>`).join('');
+            const safeHtml = d.safe.map(s => `<li><span class="dot-safe"></span><span>${s}</span></li>`).join('');
+            const avoidHtml = d.avoid.map(a => `<li><span class="dot-avoid"></span><span>${a}</span></li>`).join('');
+
+            document.getElementById('diseaseDetailBody').innerHTML = `
+                <section class="detail-hero">
+                    <div class="badge-row">${badges}<span class="source-badge">${d.subcategory}</span></div>
+                    <h1>${d.title}</h1>
+                    <p>${d.subtitle}</p>
+                    <div class="author-byline">
+                        <div class="author-avatar">RA</div>
+                        <div>
+                            <div class="author-name">Written by Roushan Ahmed</div>
+                            <div class="author-role">MBBS 3rd Year Student &middot; ${d.reviewed} &middot; ${d.readTime}</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="article-card"><h2>Introduction</h2><p>${d.intro}</p></div>
+                <div class="article-card"><h2>Overview</h2><p>${d.overview}</p></div>
+                <div class="article-card"><h2>Causes &amp; Risk Factors</h2><p>${d.causes}</p></div>
+                <div class="article-card">
+                    <h2>How it develops (Pathology)</h2>
+                    <div class="stepper">
+                        <span class="step-circle">1</span>
+                        <span class="step-circle">2</span>
+                        <span class="step-circle">3</span>
+                        <span class="step-circle">4</span>
+                    </div>
+                    <p class="step-flow-text">${d.steps.join(' &rarr; ')}</p>
+                </div>
+                <div class="article-card"><h2>Symptoms</h2><p>${d.symptoms}</p></div>
+                <div class="article-card alert-card"><h2>When to see a doctor</h2><p>${d.seeDoctor}</p></div>
+                <div class="article-card"><h2>Prevention &amp; Control</h2><p>${d.prevention}</p></div>
+
+                <div class="comparison-box">
+                    <div class="safe-col">
+                        <h2>Safe to do</h2>
+                        <ul class="comparison-list">${safeHtml}</ul>
+                    </div>
+                    <div class="avoid-col">
+                        <h2>Better to avoid</h2>
+                        <ul class="comparison-list">${avoidHtml}</ul>
+                    </div>
+                </div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openBlog(id) {
+            const b = blogPosts.find(x => x.id === id);
+            if (!b) return;
+            hideAllViews();
+            document.getElementById('view-blog-detail').classList.remove('hidden');
+            document.getElementById('blogDetailBody').innerHTML = `
+                <section class="detail-hero">
+                    <div class="badge-row"><span class="source-badge">${b.tag}</span></div>
+                    <h1>${b.title}</h1>
+                    <p>${b.summary}</p>
+                    <div class="author-byline">
+                        <div class="author-avatar">RA</div>
+                        <div>
+                            <div class="author-name">Written by Roushan Ahmed</div>
+                            <div class="author-role">MBBS 3rd Year Student &middot; ${b.date} &middot; ${b.readTime}</div>
+                        </div>
+                    </div>
+                </section>
+                <div class="article-card">${b.body}</div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+            })
+            .then(() => {
+                document.getElementById('subMsg').textContent = 'Thank you for subscribing to MedBrief by Roushan!';
+                form.reset();
+            })
+            .catch(() => {
+                document.getElementById('subMsg').textContent = 'Subscribed! (Live collection activates on Netlify.)';
+            });
+        }
+
+        renderHomeGuides('All', document.querySelector('#homeTabBar .tab-btn'));
+        document.getElementById('homeBriefsGrid').innerHTML = blogPosts.slice(0, 2).map(briefHtml).join('');
+        document.getElementById('fullBlogGrid').innerHTML = blogPosts.map(briefHtml).join('');
+    </script>
+</body>
+</html>
