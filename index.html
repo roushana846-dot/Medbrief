@@ -1613,5 +1613,121 @@
         document.getElementById('homeBriefsGrid').innerHTML = blogPosts.slice(0, 2).map(briefHtml).join('');
         document.getElementById('fullBlogGrid').innerHTML = blogPosts.map(briefHtml).join('');
     </script>
+    <!-- MedBrief Formspree Wiring: Existing Subscribe Button + Correction & Feedback -->
+<div id="mb-feedback-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:12px;max-width:440px;width:100%;padding:20px;font-family:system-ui,sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:18px;">Correction &amp; Feedback</h3>
+      <button type="button" id="mb-close-modal" style="background:none;border:none;color:#9ca3af;font-size:22px;cursor:pointer;">&times;</button>
+    </div>
+    <form id="mb-correction-form" action="https://formspree.io/f/mqpbnrlb" method="POST">
+      <input type="hidden" name="_subject" value="MedBrief Correction & Feedback">
+      <label style="display:block;font-size:13px;margin-bottom:4px;">Topic / Page Section</label>
+      <input type="text" name="topic" required placeholder="e.g., Pathology note or dosage line" style="width:100%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;box-sizing:border-box;">
+      <label style="display:block;font-size:13px;margin-bottom:4px;">Correction or Feedback</label>
+      <textarea name="message" rows="4" required placeholder="Describe the correction or suggestion..." style="width:100%;padding:8px 10px;margin-bottom:12px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;box-sizing:border-box;"></textarea>
+      <label style="display:block;font-size:13px;margin-bottom:4px;">Your Email (optional)</label>
+      <input type="email" name="email" placeholder="you@example.com" style="width:100%;padding:8px 10px;margin-bottom:14px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;box-sizing:border-box;">
+      <button type="submit" style="width:100%;padding:10px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Send Correction</button>
+      <p id="mb-correction-status" style="margin:10px 0 0;font-size:13px;color:#93c5fd;"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  const SUBSCRIBE_ENDPOINT = "https://formspree.io/f/xaejvrbo";
+  const CORRECTION_ENDPOINT = "https://formspree.io/f/mqpbnrlb";
+
+  // 1. Add Correction & Feedback button if not already on the page
+  if (!document.querySelector("[data-mb-correction-trigger]")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Correction & Feedback";
+    btn.setAttribute("data-mb-correction-trigger", "true");
+    btn.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9990;padding:10px 14px;border-radius:999px;border:1px solid #374151;background:#111827;color:#f9fafb;font-size:13px;cursor:pointer;";
+    document.body.appendChild(btn);
+  }
+
+  const modal = document.getElementById("mb-feedback-modal");
+  const closeBtn = document.getElementById("mb-close-modal");
+  const corrForm = document.getElementById("mb-correction-form");
+  const corrStatus = document.getElementById("mb-correction-status");
+
+  document.addEventListener("click", function (e) {
+    const trigger = e.target.closest("[data-mb-correction-trigger], #correction-btn, .correction-btn");
+    if (trigger) {
+      e.preventDefault();
+      modal.style.display = "flex";
+      return;
+    }
+    if (e.target === closeBtn || e.target === modal) {
+      modal.style.display = "none";
+      return;
+    }
+
+    // 2. Intercept existing Subscribe / Alert button regardless of ID or class
+    const clicked = e.target.closest("button, a, [role='button'], input[type='submit']");
+    if (!clicked || clicked.closest("#mb-feedback-modal")) return;
+    const label = (clicked.innerText || clicked.value || "").toLowerCase();
+    const isSubscribe = label.includes("subscribe") || label.includes("alert") || clicked.matches("#subscribe-btn, .subscribe-btn, [data-subscribe]");
+    if (!isSubscribe) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const container = clicked.closest("form, section, div, footer, header") || document;
+    const input = container.querySelector('input[type="email"]') || document.querySelector('input[type="email"]');
+    let email = input && input.value ? input.value.trim() : "";
+    if (!email) {
+      email = (window.prompt("Enter your email to subscribe to MedBrief updates:") || "").trim();
+    }
+    if (!email) return;
+
+    fetch(SUBSCRIBE_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        email: email,
+        source: window.location.href,
+        _subject: "MedBrief Newsletter Subscription"
+      })
+    })
+      .then(function (res) {
+        if (res.ok) {
+          if (input) input.value = "";
+          alert("Subscribed! Check your Formspree dashboard/inbox for confirmation.");
+        } else {
+          alert("Could not subscribe right now. Please try again.");
+        }
+      })
+      .catch(function () {
+        alert("Network error while subscribing.");
+      });
+  }, true);
+
+  corrForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    corrStatus.textContent = "Sending...";
+    const payload = Object.fromEntries(new FormData(corrForm).entries());
+    payload.source = window.location.href;
+    try {
+      const res = await fetch(CORRECTION_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        corrStatus.textContent = "Submitted. Thank you!";
+        corrForm.reset();
+      } else {
+        corrStatus.textContent = "Could not send. Check Formspree settings.";
+      }
+    } catch (_) {
+      corrStatus.textContent = "Network error while sending.";
+    }
+  });
+})();
+</script>
 </body>
 </html>
